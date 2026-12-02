@@ -154,6 +154,14 @@ ul.smart.wide li{grid-template-columns:4.6em 13em 1fr}@media(max-width:640px){ul
 footer{margin-top:48px;padding:26px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 @media(max-width:640px){.stage{aspect-ratio:auto}.slide{position:relative;inset:auto;min-height:230px;padding:18px}.slide h4{font-size:22px}.sbody{font-size:14px;overflow:visible}.sbody .big{font-size:16px}.sk{font-size:10.5px}.sfoot{font-size:10px}ol.map{grid-template-columns:1fr 1fr}ul.smart li{grid-template-columns:1.6em 1fr;}ul.smart li span{grid-column:2}.dctl{flex-wrap:wrap}.dctl label{order:3;width:100%;justify-content:center}}
 @media print{nav.jump,#listen,#slides,.player,.no-print{display:none!important}details.tool{break-inside:avoid}details.tool:not([open])>.tb{display:block}.hero{background:#fff;color:#000}}
+.tkph{display:none}
+@media print{a.crr-hub-back{display:none!important}
+.myth{background:#fff!important;color:#10243E!important;border:1px solid #C9A227!important;min-height:0!important}.myth b{color:#86671C!important}.myth .mf,.myth .mb{display:block!important}
+body.tkprint header.hero,body.tkprint nav.jump,body.tkprint main>*:not(#toolkit),body.tkprint footer,body.tkprint #toolkit>.eyebrow,body.tkprint #toolkit .tk-head,body.tkprint #toolkit>.lead{display:none!important}
+body.tkprint .tkph{display:block;border-bottom:3px solid #C9A227;padding:0 0 10px;margin:0 0 14px}
+body.tkprint .tkph p{margin:0;font-size:10px;font-weight:700;letter-spacing:.12em;color:#86671C}body.tkprint .tkph h1{font-family:'IBM Plex Serif',Georgia,serif;font-size:22px;color:#10243E;margin:4px 0 2px}
+body.tkprint .tkph div{display:flex;gap:28px;font-size:12px;color:#33455F;margin-top:10px}body.tkprint .tkph span{flex:1;border-bottom:1px solid #8E99AD;padding-bottom:2px}
+body.tkprint main{padding-top:0}html,body.tkprint{background:#fff!important} .tool.pt{border:1px solid #E2DBC8;border-radius:8px;margin:0 0 12px;break-inside:auto} .tool.pt .psum{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700;color:#10243E;break-after:avoid;border-bottom:1px solid #EEE} .tool.pt .psum em{margin-left:auto;font-weight:400;font-style:normal;font-size:12px;color:#5C6B82} .tool.pt .psum span{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#10243E;color:#fff;align-items:center;justify-content:center;font-size:12px} .tool.pt .tb{display:block!important} .tool.pt tr,.tool.pt label,.tool.pt .myth,.tool.pt li{break-inside:avoid} .tool.pt .btn,.tool.pt a.btn{display:none!important}html:has(body.tkprint){background:#fff!important}body.tkprint{background:#fff!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ln{transition:none}}
 </style></head><body>
 <header class="hero"><div class="wrap">
@@ -267,7 +275,8 @@ footer{margin-top:48px;padding:26px 0 40px;border-top:1px solid var(--line);font
 
 <section class="part" id="toolkit">
 <p class="eyebrow">TOOLKIT · 12 TOOLS</p>
-<div class="tk-head"><h2 style="margin:0">Exposure Toolkit</h2><button type="button" class="btn gh no-print" id="printbtn">Print the toolkit</button></div>
+<div class="tkph"><p>COLLEGE RECRUITING READINESS · LESSON 10 · LEVEL V · EXPOSURE & ENGAGEMENT · STEP 10</p><h1>Exposure Toolkit</h1><div><span>Name</span><span>Date</span></div></div>
+<div class="tk-head"><h2 style="margin:0">Exposure Toolkit</h2><div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="CRR_Lesson_10_Exposure_Toolkit.pdf" download>Download the toolkit (PDF)</a><button type="button" class="btn gh" id="printbtn">Print with my answers</button></div></div>
 <p class="lead">A funnel map, an event worth check, before-and-after emails and a take-home for families. What you type and tick saves in this browser only; nothing is sent anywhere.</p>
 
 <details class='tool' open><summary><span>1</span>My funnel <em>Map · 10 min</em></summary><div class='tb'><p>Where is each school on your list right now? (1 Identified · 2 Evaluated · 3 Recruited · 4 Offered · 5 Committed)</p><p class='tsub'>School 1</p><label>Name<input data-k='fn1_name'></label><label>Funnel stage (1–5)<input data-k='fn1_stage' inputmode='numeric'></label><label>One move to go further<input data-k='fn1_move'></label><p class='tsub'>School 2</p><label>Name<input data-k='fn2_name'></label><label>Funnel stage (1–5)<input data-k='fn2_stage' inputmode='numeric'></label><label>One move to go further<input data-k='fn2_move'></label><p class='tsub'>School 3</p><label>Name<input data-k='fn3_name'></label><label>Funnel stage (1–5)<input data-k='fn3_stage' inputmode='numeric'></label><label>One move to go further<input data-k='fn3_move'></label><p class='tsub'>School 4</p><label>Name<input data-k='fn4_name'></label><label>Funnel stage (1–5)<input data-k='fn4_stage' inputmode='numeric'></label><label>One move to go further<input data-k='fn4_move'></label><p class='tsub'>School 5</p><label>Name<input data-k='fn5_name'></label><label>Funnel stage (1–5)<input data-k='fn5_stage' inputmode='numeric'></label><label>One move to go further<input data-k='fn5_move'></label>
@@ -355,7 +364,7 @@ function selfRes(){if(!$("selfres"))return;
   $("selfres").textContent=`Your strongest letter: ${names[avg[0][0]]}. Your letter to work on: ${names[avg[2][0]]}.`;
 }
 selfRes();
-$("printbtn").addEventListener("click",()=>{document.querySelectorAll("details.tool").forEach((d)=>d.open=true);try{window.print();}catch(e){}});
+$("printbtn").addEventListener("click",()=>{document.body.classList.add("tkprint");document.querySelectorAll("details.tool").forEach((d)=>{const div=document.createElement("div");div.className="tool pt";[...d.childNodes].forEach((c)=>{if(c.tagName==="SUMMARY"){const h=document.createElement("div");h.className="psum";h.innerHTML=c.innerHTML;div.appendChild(h);}else div.appendChild(c);});d.replaceWith(div);});let done=false;const back=()=>{if(done)return;done=true;try{location.hash="toolkit";location.reload();}catch(e){}};window.addEventListener("afterprint",back);try{window.print();}catch(e){}setTimeout(back,800);});
 /* sort + myths */
 document.querySelectorAll(".sortc").forEach((card)=>{const fb=card.querySelector(".sfb"),ans=card.dataset.a,L={O:"Opportunity",S:"Scholarship",B:"Both",N:"Neither alone"};
  const showFb=(v)=>{if(!v)return;fb.hidden=false;const ok=v===ans;fb.className="sfb "+(ok?"ok":"no");const al=card.querySelector(`.sopts button[data-v="${ans}"]`);fb.querySelector("b").textContent=ok?"Right.":`Answer: ${al?al.textContent:L[ans]}.`;};
