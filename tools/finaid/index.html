@@ -131,6 +131,32 @@ td .ck{padding:3px 0;font-size:14px}
 @media(max-width:520px){.sc{grid-template-columns:24px 1fr}.sc .rate{grid-column:2}}
 .pick{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.pick button{font:inherit;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;text-align:left}.pick button[aria-checked=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .famhead{margin:26px 0 8px}
+
+/* Workbook as cards */
+.wbgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+@media(min-width:720px){.wbgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wbcard{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 13px;min-height:104px;display:flex;flex-direction:column;gap:4px;transition:border-color .12s,transform .12s}
+.wbcard:hover{border-color:var(--navy)}.wbcard:active{transform:scale(.98)}.wbcard:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wbcard .wn{font-size:12px;font-weight:700;letter-spacing:.06em;color:#8a6410}
+.wbcard .wt{font-size:15px;font-weight:600;line-height:1.3;color:var(--navy)}
+.wbcard .ws{margin-top:auto;font-size:12.5px;color:var(--mute)}
+.wbcard.done{background:#f3f8f2;border-color:#b9d8b4}.wbcard.done .ws{color:#2f6b2a;font-weight:600}
+.wbcard.prog .ws{color:#8a6410;font-weight:600}
+.wbcard.next{border:2px solid var(--gold);padding:11px 12px}
+.wbcard.fam{min-height:84px}
+.wbprog{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font-size:14px;color:var(--mute)}
+.wbprog .wbbar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.wbprog .wbbar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.wbfamhead{margin:22px 0 8px}
+.wb-hide{display:none!important}
+.wbback{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--navy);padding:6px 0;margin:4px 0 8px;display:inline-block}
+.wbback,.wbprog{scroll-margin-top:72px}
+.wbback:focus-visible{outline:3px solid var(--gold)}
+.wbfoot{display:flex;flex-direction:column;gap:10px;margin:14px 0 6px}
+.wbfoot .wbnav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wbmark{align-self:flex-start}
+.wbmark[aria-pressed=true]{background:#2f6b2a;border-color:#2f6b2a;color:#fff}
+#toolkit.wbon details.tool>summary{cursor:default}
+@media print{.wbgrid,.wbprog,.wbback,.wbfoot,.wbfamhead{display:none!important}.wb-hide{display:block!important}}
 .stepcheck{border-top:4px solid var(--gold);margin:0 0 28px}.stepcheck .ck{padding:8px 0}
 .result{font-weight:600;color:var(--navy);min-height:1px}
 .sign{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:8px}.sign label{font-size:13px;color:var(--mute)}
@@ -240,7 +266,7 @@ body.tkprint main{padding-top:0}html,body.tkprint{background:#fff!important} .to
 <p class="no-print" style="margin:22px 0 0"><a class="btn" href="#toolkit">Next: the workbook →</a></p>
 </section>
 
-<section class="part" id="toolkit">
+<section class="part" id="toolkit" data-wb="">
 <p class="eyebrow">WORKBOOK · 7 SECTIONS</p>
 <div class="tkph"><p>COLLEGE RECRUITING READINESS · FINANCIAL AID GUIDE · GOES WITH STEP 12</p><h1>Financial Aid Workbook</h1><div><span>Name</span><span>Date</span></div></div>
 <div class="tk-head"><h2 style="margin:0">Financial Aid Workbook</h2><div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="CRR_Paying_for_College_Financial_Aid_Workbook.pdf" download>Download the workbook (PDF)</a><button type="button" class="btn gh" id="printbtn">Print with my answers</button></div></div>
@@ -344,4 +370,73 @@ function useMp3(m){["play","pause","stop"].forEach((i)=>{$(i).hidden=true;});$("
   if(s==="idle"){if(reason==="completed"){status("Episode finished. Thanks for listening.");mark(null);}else if(reason==="not_granted"||reason==="unavailable")noAudio();else if(reason==="rate_limited")status("Too many plays just now. Try again in a minute.");else if(reason==="upstream_error")status("The audio stopped early. Press Play to try again.");else status("Stopped. Tap any line to play from there.");}
   else if(s==="paused")status("Paused.");else status("Playing. Tap any line to jump to it.");});
  tts.onLine(({id})=>mark(id));})();
-</script><a href="../../index.html" class="crr-hub-back" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;background:#10243E;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)">← My Dashboard</a></body></html>
+</script><script>(function(){
+const tk=document.getElementById("toolkit");if(!tk||tk.dataset.wb!=="1")return;
+const secs=[...tk.querySelectorAll("details.tool")];if(!secs.length)return;
+const DK="crs:wbdone:"+location.pathname.replace(/index\.html$/,"").split("/").filter(Boolean).slice(-1)[0];
+let done={};try{done=JSON.parse(localStorage.getItem(DK))||{}}catch(e){}
+const saveDone=()=>{try{localStorage.setItem(DK,JSON.stringify(done))}catch(e){}};
+const famhead=tk.querySelector(".famhead");
+const info=secs.map((d,i)=>{const sm=d.querySelector("summary"),sp=sm.querySelector("span"),em=sm.querySelector("em");
+  const fam=d.classList.contains("fam");const title=[...sm.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim();
+  const ta=d.querySelectorAll("textarea[data-k]").length,ip=d.querySelectorAll("input[data-k]:not([type=checkbox])").length,cb=d.querySelectorAll("input[type=checkbox][data-k]").length,pk=d.querySelectorAll(".pick,.sopts").length;
+  let m=ta*2+ip*0.4+cb*0.2+pk*0.4+2;m=Math.min(15,Math.max(5,Math.round(m/5)*5));
+  return {d,i,fam,num:sp?sp.textContent.trim():"",title,em:em?em.textContent.trim():"",min:m,id:"s"+i};});
+function started(d){return [...d.querySelectorAll("[data-k]")].some(el=>el.type==="checkbox"?el.checked:(el.tagName==="BUTTON"?(el.getAttribute("aria-checked")==="true"||el.getAttribute("aria-pressed")==="true"):!!(el.value&&el.value.trim())));}
+const lead=tk.querySelector(".lead");
+const prog=document.createElement("div");prog.className="wbprog";prog.innerHTML='<span class="wbtxt"></span><div class="wbbar"><i></i></div>';
+const grid=document.createElement("div");grid.className="wbgrid";grid.setAttribute("role","list");
+const fh=document.createElement("p");fh.className="eyebrow wbfamhead";fh.textContent="FOR FAMILIES";
+const fgrid=document.createElement("div");fgrid.className="wbgrid";
+const anchor=secs[0];anchor.before(prog,grid);
+const lastNum=info.filter(x=>!x.fam).slice(-1)[0];
+if(info.some(x=>x.fam)){(famhead||secs[secs.length-1]).before(fh,fgrid);}
+if(famhead)famhead.classList.add("wb-hide");
+const cards=info.map(x=>{const b=document.createElement("button");b.type="button";b.className="wbcard"+(x.fam?" fam":"");b.setAttribute("role","listitem");
+  b.addEventListener("click",()=>openSec(x.i,true));(x.fam?fgrid:grid).appendChild(b);return b;});
+const back=document.createElement("button");back.type="button";back.className="wbback";back.textContent="← All sections";back.addEventListener("click",()=>showGrid(true));
+const foot=document.createElement("div");foot.className="wbfoot";
+foot.innerHTML='<button type="button" class="btn gh wbmark" aria-pressed="false">Mark this section done</button><div class="wbnav"><button type="button" class="btn gh wbprev"></button><button type="button" class="btn wbnext"></button></div>';
+const mk=foot.querySelector(".wbmark"),pv=foot.querySelector(".wbprev"),nx=foot.querySelector(".wbnext");
+let cur=-1;
+function render(){const nums=info.filter(x=>!x.fam);let nd=0,next=null;
+  info.forEach((x,k)=>{const c=cards[k],dn=!!done[x.id],st=!dn&&started(x.d);if(dn&&!x.fam)nd++;if(!x.fam&&!dn&&next===null)next=k;
+    c.className="wbcard"+(x.fam?" fam":"")+(dn?" done":st?" prog":"");
+    c.innerHTML=(x.fam?"":'<span class="wn">'+(x===lastNum&&false?"":"SECTION "+x.num)+'</span>')+'<span class="wt"></span><span class="ws"></span>';
+    c.querySelector(".wt").textContent=x.title;
+    c.querySelector(".ws").textContent=dn?"✓ Done":st?"In progress":(x.fam?(x.em||"For families"):"About "+x.min+" min");
+    c.setAttribute("aria-label",(x.fam?"For families: ":"Section "+x.num+": ")+x.title+". "+(dn?"Done":st?"In progress":"Not started"));});
+  if(next!==null){cards[next].classList.add("next");cards[next].querySelector(".wn").textContent="SECTION "+info[next].num+" · UP NEXT";}
+  prog.querySelector(".wbtxt").textContent=nd+" of "+nums.length+" done";prog.querySelector("i").style.width=(nums.length?nd/nums.length*100:0)+"%";}
+function showGrid(scroll){cur=-1;tk.classList.remove("wbfocus");info.forEach(x=>{x.d.classList.add("wb-hide");});back.remove();foot.remove();
+  [prog,grid,fgrid].forEach(e=>e.classList.remove("wb-hide"));fh.classList.toggle("wb-hide",!info.some(x=>x.fam));
+  tk.querySelectorAll(".tk-head,.lead,.eyebrow:not(.wbfamhead):not(.famhead)").forEach(e=>e.classList.remove("wb-hide"));
+  render();if(scroll)prog.scrollIntoView({behavior:"smooth",block:"start"});}
+function openSec(k,scroll){cur=k;const x=info[k];[prog,grid,fgrid,fh].forEach(e=>e.classList.add("wb-hide"));
+  info.forEach(y=>y.d.classList.toggle("wb-hide",y!==x));x.d.open=true;x.d.before(back);x.d.after(foot);
+  const order=x.fam?info.filter(y=>y.fam):info.filter(y=>!y.fam),p=order.indexOf(x),P=order[p-1],N=order[p+1];
+  pv.classList.toggle("wb-hide",!P);nx.classList.toggle("wb-hide",false);
+  if(P){pv.textContent="← "+(P.fam?P.title:"Section "+P.num);pv.onclick=()=>openSec(P.i,true);}
+  if(N){nx.textContent="Next: "+(N.fam?N.title:"Section "+N.num)+" →";nx.onclick=()=>openSec(N.i,true);}
+  else{nx.textContent="Back to all sections";nx.onclick=()=>showGrid(true);}
+  mk.setAttribute("aria-pressed",String(!!done[x.id]));mk.textContent=done[x.id]?"✓ Section done (tap to undo)":"Mark this section done";
+  mk.onclick=()=>{if(done[x.id])delete done[x.id];else done[x.id]=new Date().toISOString().slice(0,10);saveDone();openSec(k,false);};
+  if(scroll)back.scrollIntoView({behavior:"smooth",block:"start"});}
+tk.classList.add("wbon");
+secs.forEach(d=>d.querySelector("summary").addEventListener("click",e=>e.preventDefault()));
+showGrid(false);
+document.querySelectorAll('a[href="#toolkit"]').forEach(a=>a.addEventListener("click",()=>{if(cur>=0)showGrid(false);}));
+window.addEventListener("beforeprint",()=>secs.forEach(d=>d.open=true));
+})();</script>
+<script>(function(){
+/* Remember open workbook sections and scroll spot, so a reload after an outside link lands back in the same place. */
+var K="crs:lessonplace:"+location.pathname;
+function rd(){try{var p=JSON.parse(sessionStorage.getItem(K)||localStorage.getItem(K));if(p&&Date.now()-(p.at||0)<1800000)return p}catch(e){}return null}
+function wr(){try{var d=[].slice.call(document.querySelectorAll("details.tool"));var p={open:d.map(function(x,i){return x.open?i:-1}).filter(function(i){return i>=0}),y:Math.round(scrollY),at:Date.now()};var j=JSON.stringify(p);sessionStorage.setItem(K,j);localStorage.setItem(K,j)}catch(e){}}
+var p=rd();
+if(p&&!location.hash){var d=document.querySelectorAll("details.tool");for(var i=0;i<d.length;i++)d[i].open=p.open.indexOf(i)>=0;setTimeout(function(){scrollTo(0,p.y||0)},80)}
+var t;addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(wr,250)},{passive:true});
+document.addEventListener("toggle",function(e){if(e.target.matches&&e.target.matches("details.tool"))wr()},true);
+addEventListener("pagehide",wr);document.addEventListener("visibilitychange",wr);
+})();</script>
+<a href="../../index.html" class="crr-hub-back" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;background:#10243E;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)">← My Dashboard</a></body></html>

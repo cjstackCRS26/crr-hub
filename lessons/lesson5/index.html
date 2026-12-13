@@ -149,6 +149,7 @@ td .ck{padding:3px 0;font-size:14px}
 .wbfamhead{margin:22px 0 8px}
 .wb-hide{display:none!important}
 .wbback{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--navy);padding:6px 0;margin:4px 0 8px;display:inline-block}
+.wbback,.wbprog{scroll-margin-top:72px}
 .wbback:focus-visible{outline:3px solid var(--gold)}
 .wbfoot{display:flex;flex-direction:column;gap:10px;margin:14px 0 6px}
 .wbfoot .wbnav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -483,7 +484,7 @@ const famhead=tk.querySelector(".famhead");
 const info=secs.map((d,i)=>{const sm=d.querySelector("summary"),sp=sm.querySelector("span"),em=sm.querySelector("em");
   const fam=d.classList.contains("fam");const title=[...sm.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim();
   const ta=d.querySelectorAll("textarea[data-k]").length,ip=d.querySelectorAll("input[data-k]:not([type=checkbox])").length,cb=d.querySelectorAll("input[type=checkbox][data-k]").length,pk=d.querySelectorAll(".pick,.sopts").length;
-  let m=ta*2.5+ip*0.8+cb*0.3+pk*0.5+3;m=Math.min(20,Math.max(5,Math.round(m/5)*5));
+  let m=ta*2+ip*0.4+cb*0.2+pk*0.4+2;m=Math.min(15,Math.max(5,Math.round(m/5)*5));
   return {d,i,fam,num:sp?sp.textContent.trim():"",title,em:em?em.textContent.trim():"",min:m,id:"s"+i};});
 function started(d){return [...d.querySelectorAll("[data-k]")].some(el=>el.type==="checkbox"?el.checked:(el.tagName==="BUTTON"?(el.getAttribute("aria-checked")==="true"||el.getAttribute("aria-pressed")==="true"):!!(el.value&&el.value.trim())));}
 const lead=tk.querySelector(".lead");
@@ -514,7 +515,7 @@ function render(){const nums=info.filter(x=>!x.fam);let nd=0,next=null;
 function showGrid(scroll){cur=-1;tk.classList.remove("wbfocus");info.forEach(x=>{x.d.classList.add("wb-hide");});back.remove();foot.remove();
   [prog,grid,fgrid].forEach(e=>e.classList.remove("wb-hide"));fh.classList.toggle("wb-hide",!info.some(x=>x.fam));
   tk.querySelectorAll(".tk-head,.lead,.eyebrow:not(.wbfamhead):not(.famhead)").forEach(e=>e.classList.remove("wb-hide"));
-  render();if(scroll)tk.scrollIntoView({behavior:"smooth",block:"start"});}
+  render();if(scroll)prog.scrollIntoView({behavior:"smooth",block:"start"});}
 function openSec(k,scroll){cur=k;const x=info[k];[prog,grid,fgrid,fh].forEach(e=>e.classList.add("wb-hide"));
   info.forEach(y=>y.d.classList.toggle("wb-hide",y!==x));x.d.open=true;x.d.before(back);x.d.after(foot);
   const order=x.fam?info.filter(y=>y.fam):info.filter(y=>!y.fam),p=order.indexOf(x),P=order[p-1],N=order[p+1];
@@ -530,5 +531,16 @@ secs.forEach(d=>d.querySelector("summary").addEventListener("click",e=>e.prevent
 showGrid(false);
 document.querySelectorAll('a[href="#toolkit"]').forEach(a=>a.addEventListener("click",()=>{if(cur>=0)showGrid(false);}));
 window.addEventListener("beforeprint",()=>secs.forEach(d=>d.open=true));
+})();</script>
+<script>(function(){
+/* Remember open workbook sections and scroll spot, so a reload after an outside link lands back in the same place. */
+var K="crs:lessonplace:"+location.pathname;
+function rd(){try{var p=JSON.parse(sessionStorage.getItem(K)||localStorage.getItem(K));if(p&&Date.now()-(p.at||0)<1800000)return p}catch(e){}return null}
+function wr(){try{var d=[].slice.call(document.querySelectorAll("details.tool"));var p={open:d.map(function(x,i){return x.open?i:-1}).filter(function(i){return i>=0}),y:Math.round(scrollY),at:Date.now()};var j=JSON.stringify(p);sessionStorage.setItem(K,j);localStorage.setItem(K,j)}catch(e){}}
+var p=rd();
+if(p&&!location.hash){var d=document.querySelectorAll("details.tool");for(var i=0;i<d.length;i++)d[i].open=p.open.indexOf(i)>=0;setTimeout(function(){scrollTo(0,p.y||0)},80)}
+var t;addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(wr,250)},{passive:true});
+document.addEventListener("toggle",function(e){if(e.target.matches&&e.target.matches("details.tool"))wr()},true);
+addEventListener("pagehide",wr);document.addEventListener("visibilitychange",wr);
 })();</script>
 <a href="../../index.html" class="crr-hub-back" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;background:#10243E;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)">← My Dashboard</a></body></html>

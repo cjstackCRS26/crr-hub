@@ -510,4 +510,15 @@ showGrid(false);
 document.querySelectorAll('a[href="#toolkit"]').forEach(a=>a.addEventListener("click",()=>{if(cur>=0)showGrid(false);}));
 window.addEventListener("beforeprint",()=>secs.forEach(d=>d.open=true));
 })();</script>
+<script>(function(){
+/* Remember open workbook sections and scroll spot, so a reload after an outside link lands back in the same place. */
+var K="crs:lessonplace:"+location.pathname;
+function rd(){try{var p=JSON.parse(sessionStorage.getItem(K)||localStorage.getItem(K));if(p&&Date.now()-(p.at||0)<1800000)return p}catch(e){}return null}
+function wr(){try{var d=[].slice.call(document.querySelectorAll("details.tool"));var p={open:d.map(function(x,i){return x.open?i:-1}).filter(function(i){return i>=0}),y:Math.round(scrollY),at:Date.now()};var j=JSON.stringify(p);sessionStorage.setItem(K,j);localStorage.setItem(K,j)}catch(e){}}
+var p=rd();
+if(p&&!location.hash){var d=document.querySelectorAll("details.tool");for(var i=0;i<d.length;i++)d[i].open=p.open.indexOf(i)>=0;setTimeout(function(){scrollTo(0,p.y||0)},80)}
+var t;addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(wr,250)},{passive:true});
+document.addEventListener("toggle",function(e){if(e.target.matches&&e.target.matches("details.tool"))wr()},true);
+addEventListener("pagehide",wr);document.addEventListener("visibilitychange",wr);
+})();</script>
 <a href="../../index.html" class="crr-hub-back" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;background:#10243E;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)">← My Dashboard</a></body></html>
