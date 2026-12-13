@@ -20,6 +20,10 @@ nav.jump a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:600;col
 nav.jump a.on{color:var(--navy);border-bottom-color:var(--gold)}
 nav.jump a:focus-visible,button:focus-visible,summary:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 section.part{padding:40px 0 8px;scroll-margin-top:52px}
+.fmtbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:14px 0 20px;position:sticky;top:48px;z-index:4;background:var(--bg,#F4F6FA);padding:6px 0}
+.fmtbar button{font:inherit;font-size:15px;font-weight:600;padding:10px 6px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.fmtbar button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fmt{scroll-margin-top:110px}.fmt>.eyebrow:first-child{margin-top:4px}
 h2{font-family:'IBM Plex Serif',Georgia,serif;font-size:27px;margin:0 0 6px}
 .vid.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#C9D2DE;text-align:center;padding:24px;box-sizing:border-box;border:2px dashed #3E5675}
 .vid.ph b{color:#FFFFFF;font-size:18px}
@@ -125,6 +129,8 @@ td .ck{padding:3px 0;font-size:14px}
 .rate{display:flex;gap:5px}.rate button{width:36px;height:36px;padding:0;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--navy);font-size:14px}
 .rate button[aria-checked=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 @media(max-width:520px){.sc{grid-template-columns:24px 1fr}.sc .rate{grid-column:2}}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.pick button{font:inherit;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;text-align:left}.pick button[aria-checked=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.famhead{margin:26px 0 8px}
 .result{font-weight:600;color:var(--navy);min-height:1px}
 .sign{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:8px}.sign label{font-size:13px;color:var(--mute)}
 .tsub{font-size:12px!important;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);margin:14px 0 2px}
@@ -154,7 +160,7 @@ ul.smart.wide li{grid-template-columns:4.6em 13em 1fr}@media(max-width:640px){ul
 .done{margin-top:16px}
 footer{margin-top:48px;padding:26px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 @media(max-width:640px){.stage{aspect-ratio:auto}.slide{position:relative;inset:auto;min-height:230px;padding:18px}.slide h4{font-size:22px}.sbody{font-size:14px;overflow:visible}.sbody .big{font-size:16px}.sk{font-size:10.5px}.sfoot{font-size:10px}ol.map{grid-template-columns:1fr 1fr}ul.smart li{grid-template-columns:1.6em 1fr;}ul.smart li span{grid-column:2}.dctl{flex-wrap:wrap}.dctl label{order:3;width:100%;justify-content:center}}
-@media print{nav.jump,#listen,#slides,.player,.no-print{display:none!important}details.tool{break-inside:avoid}details.tool:not([open])>.tb{display:block}.hero{background:#fff;color:#000}}
+@media print{nav.jump,#listen,#slides,#watch,.player,.no-print{display:none!important}#read[hidden]{display:block!important}details.tool{break-inside:avoid}details.tool:not([open])>.tb{display:block}.hero{background:#fff;color:#000}}
 .tkph{display:none}
 @media print{a.crr-hub-back{display:none!important}
 .myth{background:#fff!important;color:#10243E!important;border:1px solid #C9A227!important;min-height:0!important}.myth b{color:#86671C!important}.myth .mf,.myth .mb{display:block!important}
@@ -172,7 +178,7 @@ body.tkprint main{padding-top:0}html,body.tkprint{background:#fff!important} .to
 <ul class="facts"><li><b>When</b> Junior year through college</li><li><b>Goes with</b> Step 12 · Weigh Your Options</li><li><b>Tools</b> Scholarship Finder · Decision Lab</li></ul>
 </div></header>
 <nav class="jump" aria-label="Lesson sections"><div class="wrap">
-<a href="#toolkit">Workbook</a><a href="#tools">Digital tools</a>
+<a href="#toolkit">Workbook</a><a href="#tools">Tools</a>
 </div></nav>
 <main class="wrap">
 
@@ -186,15 +192,20 @@ body.tkprint main{padding-top:0}html,body.tkprint{background:#fff!important} .to
 </div>
 </section>
 
-<section class="part" id="read" hidden>
+<section class="part" id="learn" hidden>
+<p class="eyebrow">LEARN</p>
+<h2>Pick how you learn it</h2>
+<p class="lead">Same lesson, different ways. Choose the one that works for you: read the article, watch the video, listen to the episode or page through the slides.</p>
+<div class="fmtbar no-print" id="fmtbar" role="tablist" aria-label="How to learn this lesson"></div>
+<div class="fmt" id="read">
 <p class="eyebrow"></p>
 <h2></h2>
 <p class="lead">By Coach Stack · College Recruiting Standard</p>
 <div class="article"></div>
-</section>
+</div>
 
 
-<section class="part" id="listen" hidden>
+<div class="fmt" id="listen">
 <p class="eyebrow"></p>
 <h2></h2>
 <p class="lead"></p>
@@ -213,9 +224,9 @@ body.tkprint main{padding-top:0}html,body.tkprint{background:#fff!important} .to
 </div>
 <details class="tr" id="trbox"><summary>Read the transcript</summary><div class="trbody"></div></details>
 <p class="meta" id="podcredit">Voices are Claude voices, not real people.</p>
-</section>
+</div>
 
-<section class="part" id="slides" hidden>
+<div class="fmt" id="slides">
 <p class="eyebrow">SLIDE DECK · 1 SLIDES</p>
 <h2></h2>
 <p class="lead">Use the arrows or your keyboard's left and right keys. Coaches and counselors: turn on the teaching notes.</p>
@@ -224,6 +235,8 @@ body.tkprint main{padding-top:0}html,body.tkprint{background:#fff!important} .to
 <div class="dctl"><button type="button" id="prev" aria-label="Previous slide">← Prev</button><span id="count" aria-live="polite">1 / 1</span><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="shownotes"> Teaching notes</label><button type="button" id="next" aria-label="Next slide">Next →</button></div>
 <div class="notes" id="notes" hidden><b>TEACHING NOTES</b><span id="notetext"></span></div>
 </div>
+</div>
+<p class="no-print" style="margin:22px 0 0"><a class="btn" href="#toolkit">Next: the workbook →</a></p>
 </section>
 
 <section class="part" id="toolkit">
@@ -238,6 +251,7 @@ body.tkprint main{padding-top:0}html,body.tkprint{background:#fff!important} .to
 <details class='tool'><summary><span>5</span>Financial aid checklist <em>Junior year through college</em></summary><div class='tb'><p>Coach Stack's ten steps, from your first cost estimate to your last year of college.</p><p style='margin:12px 0 4px;font-weight:700'>1. Understand your college costs</p><label class='ck'><input type='checkbox' data-k='cl0'> <span style='font-weight:400'>Look up tuition, fees, housing and meals at each school</span></label><label class='ck'><input type='checkbox' data-k='cl1'> <span style='font-weight:400'>Run each college&#x27;s net price calculator</span></label><label class='ck'><input type='checkbox' data-k='cl2'> <span style='font-weight:400'>Add books, travel and personal costs</span></label><p style='margin:12px 0 4px;font-weight:700'>2. Complete the FAFSA</p><label class='ck'><input type='checkbox' data-k='cl3'> <span style='font-weight:400'>File as soon as it opens in the fall of senior year (Section 3)</span></label><p style='margin:12px 0 4px;font-weight:700'>3. Complete the CSS Profile, if a college asks</p><label class='ck'><input type='checkbox' data-k='cl4'> <span style='font-weight:400'>Section 4</span></label><p style='margin:12px 0 4px;font-weight:700'>4. Research and apply for scholarships</p><label class='ck'><input type='checkbox' data-k='cl5'> <span style='font-weight:400'>Get your counselor&#x27;s local list</span></label><label class='ck'><input type='checkbox' data-k='cl6'> <span style='font-weight:400'>Use the Scholarship Finder and start with local sources</span></label><label class='ck'><input type='checkbox' data-k='cl7'> <span style='font-weight:400'>Track every deadline and requirement</span></label><p style='margin:12px 0 4px;font-weight:700'>5. Explore state and college aid</p><label class='ck'><input type='checkbox' data-k='cl8'> <span style='font-weight:400'>Check your state&#x27;s higher education agency (in Maryland, MHEC) and its deadlines</span></label><label class='ck'><input type='checkbox' data-k='cl9'> <span style='font-weight:400'>Ask each college about its own scholarships and grants</span></label><p style='margin:12px 0 4px;font-weight:700'>6. Compare your aid offers</p><label class='ck'><input type='checkbox' data-k='cl10'> <span style='font-weight:400'>Compare grants, scholarships, work-study and loans side by side</span></label><label class='ck'><input type='checkbox' data-k='cl11'> <span style='font-weight:400'>Focus on net cost: what you&#x27;d pay after grants and scholarships</span></label><label class='ck'><input type='checkbox' data-k='cl12'> <span style='font-weight:400'>Call financial aid offices with questions</span></label><p style='margin:12px 0 4px;font-weight:700'>7. Consider work-study and jobs</p><label class='ck'><input type='checkbox' data-k='cl13'> <span style='font-weight:400'>See whether Federal Work-Study is offered</span></label><label class='ck'><input type='checkbox' data-k='cl14'> <span style='font-weight:400'>Find work that fits around your sport</span></label><p style='margin:12px 0 4px;font-weight:700'>8. Understand student loans</p><label class='ck'><input type='checkbox' data-k='cl15'> <span style='font-weight:400'>Compare federal and private loans, rates and repayment</span></label><label class='ck'><input type='checkbox' data-k='cl16'> <span style='font-weight:400'>Borrow only what you need</span></label><p style='margin:12px 0 4px;font-weight:700'>9. Accept and finalize your aid</p><label class='ck'><input type='checkbox' data-k='cl17'> <span style='font-weight:400'>Accept or decline each part of your aid in the college&#x27;s portal</span></label><label class='ck'><input type='checkbox' data-k='cl18'> <span style='font-weight:400'>If you take federal loans, complete entrance counseling and sign the Master Promissory Note</span></label><label class='ck'><input type='checkbox' data-k='cl19'> <span style='font-weight:400'>Plan how loans will be repaid after college</span></label><p style='margin:12px 0 4px;font-weight:700'>10. Keep applying every year</p><label class='ck'><input type='checkbox' data-k='cl20'> <span style='font-weight:400'>File the FAFSA again each year</span></label><label class='ck'><input type='checkbox' data-k='cl21'> <span style='font-weight:400'>Check which scholarships renew and which you must reapply for</span></label><label class='ck'><input type='checkbox' data-k='cl22'> <span style='font-weight:400'>Keep looking for new scholarships through college</span></label></div></details>
 <details class='tool'><summary><span>6</span>Scholarship essay prompts <em>Draft · 15 min a theme</em></summary><div class='tb'><p>Prompts change, but the themes repeat. Draft a short answer for each theme now, and you'll have a head start on almost any application. Your identity statement (Step 3) and your ID360 story (Step 8) are good starting points.</p><p class='tsub'>1. Personal background and identity</p><p class='meta'>Tell us about yourself. What makes you unique? · Describe your background and how it has shaped you.</p><label>My draft or notes<textarea data-k='es0'></textarea></label><p class='meta'>Tip: Share a real story that shows your values, experiences and goals.</p><p class='tsub'>2. Career goals and education</p><p class='meta'>What are your academic and career goals, and how will this scholarship help? · Where do you see yourself in 5–10 years?</p><label>My draft or notes<textarea data-k='es1'></textarea></label><p class='meta'>Tip: Be specific. Connect your goals to what you care about.</p><p class='tsub'>3. Leadership and activities</p><p class='meta'>Describe a leadership role and how it changed you. · How have you made an impact in your school or community?</p><label>My draft or notes<textarea data-k='es2'></textarea></label><p class='meta'>Tip: Use real examples of initiative, problem-solving and teamwork.</p><p class='tsub'>4. Overcoming a challenge</p><p class='meta'>Describe a challenge you faced and how you handled it. · What did a hard time teach you?</p><label>My draft or notes<textarea data-k='es3'></textarea></label><p class='meta'>Tip: Focus on resilience and growth. Share only what you&#x27;re comfortable sharing.</p><p class='tsub'>5. Community service</p><p class='meta'>What does service mean to you? · Describe a service experience that stayed with you.</p><label>My draft or notes<textarea data-k='es4'></textarea></label><p class='meta'>Tip: Show the skills and values you gained.</p><p class='tsub'>6. Why you deserve it</p><p class='meta'>What sets you apart from other applicants? · How will you use this scholarship to make a difference?</p><label>My draft or notes<textarea data-k='es5'></textarea></label><p class='meta'>Tip: Avoid generic answers. Show your achievements and dedication.</p><p class='tsub'>7. Role models and inspiration</p><p class='meta'>Who inspires you most, and why? · What book, person or experience has shaped you most?</p><label>My draft or notes<textarea data-k='es6'></textarea></label><p class='meta'>Tip: Pick something that really matters to you, and explain its impact.</p><p class='tsub'>8. Creative prompts</p><p class='meta'>If you could have dinner with anyone, who would it be and why? · If you could solve one world problem, which would it be?</p><label>My draft or notes<textarea data-k='es7'></textarea></label><p class='meta'>Tip: Be creative, but tie it back to your values and goals.</p><p class='tsub'>Writing tips</p><ul><li><b>Answer the prompt.</b> Read it twice, and answer every part.</li><li><b>Tell a story</b> instead of listing achievements.</li><li><b>Show, don't just tell:</b> specific moments beat general statements.</li><li><b>Be yourself.</b> Write in your own voice.</li><li><b>Stay within the word limit.</b></li><li><b>Proofread</b>, and ask someone you trust to read it.</li></ul></div></details>
 <details class='tool'><summary><span>7</span>First-year budget <em>Summer before college · 20 min</em></summary><div class='tb'><p>A simple monthly plan for your first year, after tuition, housing and the meal plan are covered. Fill it in with your family before you leave.</p><p class='tsub'>Money coming in each month</p><label>Family support<input data-k='in_fam' inputmode='decimal'></label><label>Job or work-study<input data-k='in_job' inputmode='decimal'></label><label>Aid left over after tuition and housing, per month<input data-k='in_refund' inputmode='decimal'></label><label>Other<input data-k='in_other' inputmode='decimal'></label><p class='tsub'>Money going out each month</p><label>Phone<input data-k='ex_phone' inputmode='decimal'></label><label>Food beyond the meal plan<input data-k='ex_food' inputmode='decimal'></label><label>Travel home<input data-k='ex_travel' inputmode='decimal'></label><label>Personal items and laundry<input data-k='ex_personal' inputmode='decimal'></label><label>Books and supplies (spread over the month)<input data-k='ex_books' inputmode='decimal'></label><label>Fun and going out<input data-k='ex_fun' inputmode='decimal'></label><label>Subscriptions<input data-k='ex_subs' inputmode='decimal'></label><label>Other<input data-k='ex_other' inputmode='decimal'></label><p style='margin:10px 0;font-weight:700' id='bud_out'></p><ul><li>Most athletes have little time for a job in season: plan around that.</li><li>Ask whether your team provides gear, travel meals or extra food, so you don't budget for what's covered.</li><li>Check your balance every week, and adjust after the first month.</li></ul><script>(function(){const k=["in_fam", "in_job", "in_refund", "in_other"],x=["ex_phone", "ex_food", "ex_travel", "ex_personal", "ex_books", "ex_fun", "ex_subs", "ex_other"];const v=(id)=>{const e=document.querySelector(`[data-k="${id}"]`);const n=parseFloat(String(e&&e.value||'').replace(/[^0-9.]/g,''));return isNaN(n)?0:n;};const f=()=>{const a=k.reduce((s,i)=>s+v(i),0),b=x.reduce((s,i)=>s+v(i),0),d=a-b;const o=document.getElementById('bud_out');if(!a&&!b){o.textContent='';return;}o.textContent=`In: $${a.toLocaleString()} · Out: $${b.toLocaleString()} · ${d>=0?'Left over':'Short'}: $${Math.abs(d).toLocaleString()} a month`;o.style.color=d>=0?'#1F7A4D':'#8C3A3A';};document.querySelectorAll([...k,...x].map((i)=>`[data-k="${i}"]`).join(',')).forEach((e)=>e.addEventListener('input',f));setTimeout(f,50);})();</script></div></details>
+
 </section>
 
 <section class="part" id="tools">
@@ -283,6 +297,19 @@ document.querySelectorAll(".sortc").forEach((card)=>{const fb=card.querySelector
  const k0=card.querySelector("button").dataset.k;showFb(S[k0]);});
 document.querySelectorAll(".myth").forEach((m)=>m.addEventListener("click",()=>{const o=m.getAttribute("aria-expanded")!=="true";m.setAttribute("aria-expanded",String(o));m.querySelector(".mf").hidden=o;m.querySelector(".mb").hidden=!o;}));
 /* ---------- section highlight ---------- */
+
+/* Learn: one format at a time (Read, Watch, Listen, Slides). The choice is remembered on this device. */
+(function(){const L=document.getElementById("learn"),bar=document.getElementById("fmtbar");if(!L||!bar)return;
+const F=[...L.querySelectorAll(".fmt")],N={read:"Read",watch:"Watch",listen:"Listen",slides:"Slides"};
+F.forEach((f)=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.dataset.f=f.id;b.textContent=N[f.id]||f.id;bar.appendChild(b);});
+function pick(id,save){F.forEach((f)=>{f.hidden=f.id!==id;});[...bar.children].forEach((b)=>b.setAttribute("aria-selected",b.dataset.f===id?"true":"false"));
+ if(id!=="listen"){const p=document.getElementById("pause");if(p&&!p.hidden)p.click();const a=document.getElementById("mp3");if(a&&!a.paused)a.pause();}
+ if(id!=="watch")L.querySelectorAll("video").forEach((v)=>{if(!v.paused)v.pause();});
+ if(save){try{localStorage.setItem("crs:lessonfmt",id);}catch(e){}}}
+bar.addEventListener("click",(e)=>{const b=e.target.closest("button");if(b){pick(b.dataset.f,true);const r=L.getBoundingClientRect();if(r.top<0)bar.scrollIntoView({block:"start"});}});
+let start="read";try{const s=localStorage.getItem("crs:lessonfmt");if(s&&document.getElementById(s)&&N[s])start=s;}catch(e){}
+const h=location.hash.slice(1);if(N[h]&&document.getElementById(h))start=h;pick(start,false);
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(N[h]&&document.getElementById(h)){pick(h,false);L.scrollIntoView();}});})();
 const links=[...document.querySelectorAll("nav.jump a")];
 const io=new IntersectionObserver((es)=>{es.forEach((e)=>{if(e.isIntersecting){links.forEach((a)=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}});},{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll("section.part").forEach((s)=>io.observe(s));

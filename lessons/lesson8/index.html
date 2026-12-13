@@ -20,6 +20,10 @@ nav.jump a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:600;col
 nav.jump a.on{color:var(--navy);border-bottom-color:var(--gold)}
 nav.jump a:focus-visible,button:focus-visible,summary:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 section.part{padding:40px 0 8px;scroll-margin-top:52px}
+.fmtbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:14px 0 20px;position:sticky;top:48px;z-index:4;background:var(--bg,#F4F6FA);padding:6px 0}
+.fmtbar button{font:inherit;font-size:15px;font-weight:600;padding:10px 6px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.fmtbar button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fmt{scroll-margin-top:110px}.fmt>.eyebrow:first-child{margin-top:4px}
 h2{font-family:'IBM Plex Serif',Georgia,serif;font-size:27px;margin:0 0 6px}
 .vid.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#C9D2DE;text-align:center;padding:24px;box-sizing:border-box;border:2px dashed #3E5675}
 .vid.ph b{color:#FFFFFF;font-size:18px}
@@ -156,7 +160,7 @@ ul.smart.wide li{grid-template-columns:4.6em 13em 1fr}@media(max-width:640px){ul
 .done{margin-top:16px}
 footer{margin-top:48px;padding:26px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 @media(max-width:640px){.stage{aspect-ratio:auto}.slide{position:relative;inset:auto;min-height:230px;padding:18px}.slide h4{font-size:22px}.sbody{font-size:14px;overflow:visible}.sbody .big{font-size:16px}.sk{font-size:10.5px}.sfoot{font-size:10px}ol.map{grid-template-columns:1fr 1fr}ul.smart li{grid-template-columns:1.6em 1fr;}ul.smart li span{grid-column:2}.dctl{flex-wrap:wrap}.dctl label{order:3;width:100%;justify-content:center}}
-@media print{nav.jump,#listen,#slides,.player,.no-print{display:none!important}details.tool{break-inside:avoid}details.tool:not([open])>.tb{display:block}.hero{background:#fff;color:#000}}
+@media print{nav.jump,#listen,#slides,#watch,.player,.no-print{display:none!important}#read[hidden]{display:block!important}details.tool{break-inside:avoid}details.tool:not([open])>.tb{display:block}.hero{background:#fff;color:#000}}
 .tkph{display:none}
 @media print{a.crr-hub-back{display:none!important}
 .myth{background:#fff!important;color:#10243E!important;border:1px solid #C9A227!important;min-height:0!important}.myth b{color:#86671C!important}.myth .mf,.myth .mb{display:block!important}
@@ -174,21 +178,26 @@ body.tkprint main{padding-top:0}html,body.tkprint{background:#fff!important} .to
 <ul class="facts"><li><b>When</b> Grade 10 spring – summer before Grade 11</li><li><b>SMART focus</b> Authentic</li><li><b>Tools</b> O.W.N. ID360 · Wheel retake</li></ul>
 </div></header>
 <nav class="jump" aria-label="Lesson sections"><div class="wrap">
-<a href="#overview">Overview</a><a href="#read">Read</a><a href="#watch">Watch</a><a href="#listen">Listen</a><a href="#slides">Slides</a><a href="#toolkit">Workbook</a><a href="#tools">Digital tools</a>
+<a href="#overview">Overview</a><a href="#learn">Learn</a><a href="#toolkit">Workbook</a><a href="#tools">Tools</a>
 </div></nav>
 <main class="wrap">
 
 <section class="part" id="overview">
 <p class="eyebrow">START HERE</p>
 <h2>What this lesson covers</h2>
-<p class="lead">Read the article, watch the video or listen to the episode, page through the slides, then work through the workbook. Finish your O.W.N. ID360 and retake the Wheel to close out Level IV.</p>
+<p class="lead">Learn it your way (read, watch, listen or page through the slides), then work through the workbook. Finish your O.W.N. ID360 and retake the Wheel to close out Level IV.</p>
 <div class="goals">
 <div class="card"><h3>BY THE END OF THIS STEP, YOU WILL</h3><ol><li>Explain what a brand is, and isn't</li><li>Choose three honest words that describe you</li><li>Name the five assets coaches see</li><li>Audit your social media</li><li>Give a 30-second pitch</li></ol></div>
 <div class="card"><h3>STEP 8 IS DONE WHEN YOU</h3><ol><li>Complete your ID360 Profile, intro letter and video</li><li>Audit your social media</li><li>Practice your 30-second pitch</li></ol><p class="meta" style="margin:10px 0 0">Tick each one on the Roadmap in your CRR Dashboard.</p></div>
 </div>
 </section>
 
-<section class="part" id="read">
+<section class="part" id="learn">
+<p class="eyebrow">LEARN</p>
+<h2>Pick how you learn it</h2>
+<p class="lead">Same lesson, different ways. Choose the one that works for you: read the article, watch the video, listen to the episode or page through the slides.</p>
+<div class="fmtbar no-print" id="fmtbar" role="tablist" aria-label="How to learn this lesson"></div>
+<div class="fmt" id="read">
 <p class="eyebrow">ARTICLE · ABOUT 7 MINUTES</p>
 <h2>Build Your Brand: Your Story, Told the Same Way Everywhere</h2>
 <p class="lead">By Coach Stack · College Recruiting Standard</p>
@@ -233,15 +242,15 @@ body.tkprint main{padding-top:0}html,body.tkprint{background:#fff!important} .to
 </ol>
 <blockquote>“Be the same person on paper, on screen and on the field.”<cite>Coach Stack</cite></blockquote>
 </div>
-</section>
+</div>
 
-<section class="part" id="watch">
+<div class="fmt" id="watch">
 <p class="eyebrow">WATCH · ABOUT 6 MINUTES</p>
 <h2>Build Your Brand</h2>
 <p class="lead">A short video lesson on telling your story the same way everywhere a coach might find you.</p>
 <video class="vid" controls preload="metadata" playsinline poster="video/build-your-brand.jpg" src="video/build-your-brand.mp4" aria-label="Build Your Brand video"></video>
-</section>
-<section class="part" id="listen">
+</div>
+<div class="fmt" id="listen">
 <p class="eyebrow">LISTEN · ABOUT 21 MINUTES</p>
 <h2>Build a Bulletproof Student-Athlete Brand</h2>
 <p class="lead">A Recruit Ready Radio episode on building an honest brand: your profile, video, social media and 30-second pitch.</p>
@@ -260,9 +269,9 @@ body.tkprint main{padding-top:0}html,body.tkprint{background:#fff!important} .to
 </div>
 <details class="tr" id="trbox"><summary>Read the transcript</summary><div class="trbody"></div></details>
 <p class="meta" id="podcredit">Voices are Claude voices, not real people.</p>
-</section>
+</div>
 
-<section class="part" id="slides">
+<div class="fmt" id="slides">
 <p class="eyebrow">SLIDE DECK · 13 SLIDES</p>
 <h2>Lesson 8 slides</h2>
 <p class="lead">Use the arrows or your keyboard's left and right keys. Coaches and counselors: turn on the teaching notes.</p>
@@ -271,6 +280,8 @@ body.tkprint main{padding-top:0}html,body.tkprint{background:#fff!important} .to
 <div class="dctl"><button type="button" id="prev" aria-label="Previous slide">← Prev</button><span id="count" aria-live="polite">1 / 13</span><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="shownotes"> Teaching notes</label><button type="button" id="next" aria-label="Next slide">Next →</button></div>
 <div class="notes" id="notes" hidden><b>TEACHING NOTES</b><span id="notetext"></span></div>
 </div>
+</div>
+<p class="no-print" style="margin:22px 0 0"><a class="btn" href="#toolkit">Next: the workbook →</a></p>
 </section>
 
 <section class="part" id="toolkit">
@@ -369,6 +380,19 @@ document.querySelectorAll(".sortc").forEach((card)=>{const fb=card.querySelector
  const k0=card.querySelector("button").dataset.k;showFb(S[k0]);});
 document.querySelectorAll(".myth").forEach((m)=>m.addEventListener("click",()=>{const o=m.getAttribute("aria-expanded")!=="true";m.setAttribute("aria-expanded",String(o));m.querySelector(".mf").hidden=o;m.querySelector(".mb").hidden=!o;}));
 /* ---------- section highlight ---------- */
+
+/* Learn: one format at a time (Read, Watch, Listen, Slides). The choice is remembered on this device. */
+(function(){const L=document.getElementById("learn"),bar=document.getElementById("fmtbar");if(!L||!bar)return;
+const F=[...L.querySelectorAll(".fmt")],N={read:"Read",watch:"Watch",listen:"Listen",slides:"Slides"};
+F.forEach((f)=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.dataset.f=f.id;b.textContent=N[f.id]||f.id;bar.appendChild(b);});
+function pick(id,save){F.forEach((f)=>{f.hidden=f.id!==id;});[...bar.children].forEach((b)=>b.setAttribute("aria-selected",b.dataset.f===id?"true":"false"));
+ if(id!=="listen"){const p=document.getElementById("pause");if(p&&!p.hidden)p.click();const a=document.getElementById("mp3");if(a&&!a.paused)a.pause();}
+ if(id!=="watch")L.querySelectorAll("video").forEach((v)=>{if(!v.paused)v.pause();});
+ if(save){try{localStorage.setItem("crs:lessonfmt",id);}catch(e){}}}
+bar.addEventListener("click",(e)=>{const b=e.target.closest("button");if(b){pick(b.dataset.f,true);const r=L.getBoundingClientRect();if(r.top<0)bar.scrollIntoView({block:"start"});}});
+let start="read";try{const s=localStorage.getItem("crs:lessonfmt");if(s&&document.getElementById(s)&&N[s])start=s;}catch(e){}
+const h=location.hash.slice(1);if(N[h]&&document.getElementById(h))start=h;pick(start,false);
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(N[h]&&document.getElementById(h)){pick(h,false);L.scrollIntoView();}});})();
 const links=[...document.querySelectorAll("nav.jump a")];
 const io=new IntersectionObserver((es)=>{es.forEach((e)=>{if(e.isIntersecting){links.forEach((a)=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}});},{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll("section.part").forEach((s)=>io.observe(s));
