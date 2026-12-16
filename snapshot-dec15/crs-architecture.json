@@ -1,0 +1,267 @@
+{
+  "version": "2.1",
+  "updated": "2026-11-14",
+  "structure": "Seven Levels, Thirteen Steps, Three Habits",
+  "levels": [
+    {
+      "number": 1,
+      "roman": "I",
+      "name": "Launch",
+      "timing": "Grade 9 fall",
+      "steps": [
+        1,
+        2
+      ]
+    },
+    {
+      "number": 2,
+      "roman": "II",
+      "name": "Discover",
+      "timing": "Grade 9 spring – Grade 10 fall",
+      "steps": [
+        3,
+        4
+      ]
+    },
+    {
+      "number": 3,
+      "roman": "III",
+      "name": "Pathways",
+      "timing": "Grade 10",
+      "steps": [
+        5,
+        6
+      ]
+    },
+    {
+      "number": 4,
+      "roman": "IV",
+      "name": "Identity & Presence",
+      "timing": "Grade 10 spring – summer",
+      "steps": [
+        7,
+        8
+      ]
+    },
+    {
+      "number": 5,
+      "roman": "V",
+      "name": "Exposure & Engagement",
+      "timing": "Grade 11",
+      "steps": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "number": 6,
+      "roman": "VI",
+      "name": "Align & Commit",
+      "timing": "Grade 11 spring – Grade 12",
+      "steps": [
+        12
+      ]
+    },
+    {
+      "number": 7,
+      "roman": "VII",
+      "name": "Making the Transition",
+      "timing": "Grade 12 spring – summer",
+      "steps": [
+        13
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "title": "Own the Process",
+      "level": 1,
+      "summary": "Take responsibility for your recruiting journey.",
+      "code_root": "CRR-L1-S01",
+      "student_smart_focus": "Motivated",
+      "standards": "CRR Standard 1C",
+      "timing": null
+    },
+    {
+      "number": 2,
+      "title": "Know the Landscape",
+      "level": 1,
+      "summary": "Learn every level of college athletics and the real odds.",
+      "code_root": "CRR-L1-S02"
+    },
+    {
+      "number": 3,
+      "title": "Define Your Purpose",
+      "level": 2,
+      "summary": "Find your strengths and your why, stack your goals and write your mission.",
+      "code_root": "CRR-L2-S03",
+      "student_smart_focus": "Authentic",
+      "standards": "CRR Standard 1A, 1B",
+      "timing": "Grade 9 spring – Grade 10 fall"
+    },
+    {
+      "number": 4,
+      "title": "Commit to the Process",
+      "level": 2,
+      "summary": "Build daily habits for yourself, your academics, your sport and your recruiting.",
+      "code_root": "CRR-L2-S04",
+      "student_smart_focus": "Motivated",
+      "standards": "CRR Standard 1D",
+      "timing": "Grade 9 spring – summer before Grade 10"
+    },
+    {
+      "number": 5,
+      "title": "Understand the Power of Academics",
+      "level": 3,
+      "summary": "Know the eligibility rules and plan courses for college and beyond.",
+      "code_root": "CRR-L3-S05",
+      "student_smart_focus": "Strategic",
+      "standards": "CRR Standard 3A, 3B, 3C",
+      "timing": "Grade 10 fall"
+    },
+    {
+      "number": 6,
+      "title": "Find Your Best Fit",
+      "level": 3,
+      "summary": "Judge colleges through academic, personal, athletic and financial fit.",
+      "code_root": "CRR-L3-S06",
+      "student_smart_focus": "Targeted",
+      "standards": "CRR Standard 4A, 4B, 4D",
+      "timing": "Grade 10"
+    },
+    {
+      "number": 7,
+      "title": "Be Recruitable",
+      "level": 4,
+      "summary": "Grow in the four areas college coaches evaluate.",
+      "code_root": "CRR-L4-S07",
+      "student_smart_focus": "Strategic",
+      "standards": "CRR Standards 1E, 3C, 3D",
+      "timing": "Grade 10 spring – summer before Grade 11"
+    },
+    {
+      "number": 8,
+      "title": "Build Your Brand",
+      "level": 4,
+      "summary": "Create a portfolio that tells your story the same way everywhere.",
+      "code_root": "CRR-L4-S08",
+      "student_smart_focus": "Authentic",
+      "standards": "CRR Standard 5A, 5B",
+      "timing": "Grade 10 spring – summer before Grade 11"
+    },
+    {
+      "number": 9,
+      "title": "Share Your Story",
+      "level": 5,
+      "summary": "Communicate with coaches in writing and out loud.",
+      "code_root": "CRR-L5-S09",
+      "student_smart_focus": "Motivated",
+      "standards": "CRR Standard 5C",
+      "timing": "Grade 11"
+    },
+    {
+      "number": 10,
+      "title": "Be Seen",
+      "level": 5,
+      "summary": "Bring energy, get on the radar and shine when coaches are watching.",
+      "code_root": "CRR-L5-S10",
+      "student_smart_focus": "Motivated",
+      "standards": "CRR Standard 5D",
+      "timing": "Grade 11"
+    },
+    {
+      "number": 11,
+      "title": "Visit Campus",
+      "level": 5,
+      "summary": "Ask good questions and score every visit.",
+      "code_root": "CRR-L5-S11",
+      "student_smart_focus": "Authentic",
+      "standards": "CRR Standard 5E",
+      "timing": "Grade 11 – Grade 12 fall"
+    },
+    {
+      "number": 12,
+      "title": "Weigh Your Options & Select Best Fit",
+      "level": 6,
+      "summary": "Compare net cost, decide with a framework and commit.",
+      "code_root": "CRR-L6-S12",
+      "student_smart_focus": "Targeted",
+      "standards": "CRR Standard 6A, 6B",
+      "timing": "Grade 11 spring – Grade 12"
+    },
+    {
+      "number": 13,
+      "title": "Prepare for the Transition",
+      "level": 7,
+      "summary": "Finish strong and arrive ready for college.",
+      "code_root": "CRR-L7-S13",
+      "student_smart_focus": "Resilient",
+      "standards": "CRR Standard 6D, 6F",
+      "timing": "Grade 12 spring – summer"
+    }
+  ],
+  "habits": [
+    {
+      "id": "H1",
+      "name": "Be Informed & Organized",
+      "summary": "Know the rules, track every detail and stay ahead of deadlines.",
+      "introduced_in_step": 1,
+      "practiced": "every level",
+      "code_root": "CRR-HB-01"
+    },
+    {
+      "id": "H2",
+      "name": "Be Realistic & Resilient",
+      "summary": "Know your level, accept honest feedback and bounce back from setbacks.",
+      "introduced_in_step": 1,
+      "practiced": "every level",
+      "code_root": "CRR-HB-02"
+    },
+    {
+      "id": "H3",
+      "name": "Prioritize Health & Wellness",
+      "summary": "Take care of your body, your mind and who you are beyond your sport.",
+      "introduced_in_step": 1,
+      "practiced": "every level",
+      "code_root": "CRR-HB-03"
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Recruit Ready",
+      "when": "start of Grade 11",
+      "requires_levels": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "College Bound Ready",
+      "when": "graduation",
+      "requires_levels": [
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "renumbering_from_v1": {
+    "12": "Habit H1 Be Informed & Organized",
+    "13": "Habit H2 Be Realistic & Resilient",
+    "14": "Habit H3 Prioritize Health & Wellness",
+    "15": "Step 12",
+    "16": "Step 13"
+  },
+  "renamed_in_v2": {
+    "Level IV": "Identity & Presence",
+    "Step 10": "Be Seen (was Maximize Visibility)",
+    "Step 13": "Prepare for the Transition (was Make the Transition)"
+  },
+  "renamed_in_v2_1": {
+    "Level VII": "Making the Transition (was Transition)"
+  }
+}

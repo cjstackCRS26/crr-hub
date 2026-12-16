@@ -1,0 +1,427 @@
+I would approach this as building a **product, not just a spreadsheet.**
+
+The College Recruiting Readiness Dashboard should become the digital home of the College Recruiting Readiness Framework™. It should help a student-athlete understand where they are, learn what they need to know, complete the work, and track their progress throughout high school.
+
+I would position it around three core functions:
+
+1. **TRACKER** — Where am I in the recruiting readiness journey? What have I completed? What's next?
+2. **LEARNING TOOL** — What do I need to understand? Where can I find the videos, resources, and toolkits?
+3. **ACTION CENTER** — What do I need to do? What worksheets, tasks, communications, and decisions need my attention?
+
+There is also an important business consideration: build one underlying product that can serve two markets.
+
+- **Individual DIY:** A student-athlete and family purchase and manage their own dashboard.
+- **School/Institutional:** A school licenses or receives the dashboard as part of your CRR implementation services, with the ability to support multiple students and monitor program-wide progress.
+
+Here is the master prompt I would give Claude.
+
+## **Master Claude prompt — College Recruiting Readiness Dashboard**
+
+# MASTER PROMPT: College Recruiting Readiness Dashboard™
+
+## Google Sheets Product Architecture, Design & Development
+
+I want you to act as my **Product Architect, Google Sheets Systems Designer, User Experience Designer, and Technical Development Partner**.
+
+We are going to design and build a comprehensive Google Sheets-based College Recruiting Readiness Dashboard™.
+
+This is not intended to be just a spreadsheet or checklist. It is a practical, interactive tool that brings the College Recruiting Readiness Framework™ to life for high school student-athletes, their families, and the schools supporting them.
+
+Your job is to help me conceptualize, architect, design, and ultimately build this product in Google Sheets, one tab at a time.
+
+## 1. THE PRODUCT VISION
+
+The College Recruiting Readiness Dashboard™ will serve three primary purposes:
+
+**TRACKER**
+
+- Track a student's progress through the College Recruiting Readiness Framework.
+- Identify completed, outstanding, and upcoming milestones.
+- Monitor progress across the high school years.
+- Provide a clear picture of recruiting readiness development.
+
+**LEARNING TOOL**
+
+- Connect students to educational content, instructional videos, and resources.
+- Explain important concepts, timelines, rules, and recruiting processes.
+- Organize learning around the framework's seven levels and sixteen steps.
+- Provide easy access to the accompanying CRS Toolkits, worksheets, templates, and activities.
+
+**ACTION CENTER**
+
+- Turn learning into action.
+- Provide specific assignments, activities, and next steps.
+- Track completion of worksheets, assessments, and other deliverables.
+- Help students organize their recruiting activities, communications, research, and decisions.
+- Encourage ownership and accountability.
+
+The central philosophy:
+
+**Learn → Understand → Apply → Track → Advance**
+
+The dashboard should consistently answer five questions:
+
+1. Where am I in the process?
+2. What do I need to learn?
+3. What do I need to do?
+4. What have I completed?
+5. What comes next?
+
+## 2. THE COLLEGE RECRUITING READINESS FRAMEWORK™
+
+Everything must be built around the existing College Recruiting Readiness Framework. Do not create a competing framework or unnecessarily reinvent its terminology.
+
+The framework includes seven levels:
+
+| Level | Name                  | Core Focus                                         |
+| ----- | --------------------- | -------------------------------------------------- |
+| I     | Launch                | Ownership, Landscape, Timelines                    |
+| II    | Discover              | Strengths, Purpose, Goals, Mission                 |
+| III   | Pathways              | Academic, Eligibility, College Fit                 |
+| IV    | Recruit Ready         | Recruitability, Branding, Marketing, Communication |
+| V     | Exposure & Engagement | Visibility, Relationships                          |
+| VI    | Align & Commit        | Evaluate Options, Make Decisions                   |
+| VII   | Making the Transition | Next Steps                                         |
+
+The framework includes sixteen steps:
+
+**Level I – Launch**
+
+1. Take Ownership
+2. Understand the Landscape
+
+**Level II – Discover**\
+3\. Define Your Purpose\
+4\. Commit to the Process
+
+**Level III – Pathways**\
+5\. Understand the Power of Academics\
+6\. Find Your Best Fit
+
+**Level IV – Recruit Ready**\
+7\. Be Recruitable\
+8\. Build Your Brand
+
+**Level V – Exposure & Engagement**\
+9\. Share Your Story\
+10\. Maximize Visibility\
+11\. Visit Campus
+
+**Level VI – Align & Commit**\
+12\. Be Resilient and Realistic\
+13\. Be Informed and Organized\
+14\. Prioritize Health and Wellness\
+15\. Weigh Your Options and Select Your Best Fit\
+16\. Commit to Your Decision
+
+**Level VII – Making the Transition**\
+The final transition phase, including preparation for the next chapter.
+
+The framework also incorporates:
+
+**School SMART:** Systemic, Measurable, Accountable, Resource Rich, Transformative.
+
+**Student SMART:** Strategic, Motivated, Authentic, Resilient, Targeted.
+
+**Five Pillars:**
+
+1. Student Education
+2. Parent Engagement
+3. Coach Development
+4. School Systems
+5. Leadership & Continuous Improvement
+
+The dashboard should reinforce the philosophy:
+
+School Conditions Produce Student Outcomes.
+
+## 3. THE ACCOMPANYING TOOLKITS
+
+The dashboard must connect directly to the educational resources and action-oriented materials developed for each level and step.
+
+Examples include:
+
+- Instructional videos.
+- Student worksheets.
+- Assessments and self-evaluations.
+- Reflection exercises.
+- Planning documents.
+- Parent/student agreements.
+- Eligibility checklists.
+- College research packets.
+- Recruiting communication templates.
+- Student-athlete profile builders.
+- Recruiting activity trackers.
+- Decision-making tools.
+- Transition checklists.
+
+Each step should eventually have a consistent structure:
+
+1. **LEARN:** What does the student need to understand?
+2. **WHY IT MATTERS:** Why is this important?
+3. **TAKE ACTION:** What does the student need to complete?
+4. **RESOURCES:** What videos, worksheets, or templates support the work?
+5. **TRACK PROGRESS:** How do we know the student has completed it?
+
+Not every step needs all five components. Help me determine what is appropriate for each one.
+
+## 4. TWO DIFFERENT CUSTOMER MARKETS
+
+This product needs to support two different purchasing and usage experiences.
+
+**PRODUCT A: INDIVIDUAL DIY DASHBOARD**
+
+Target audience:
+
+- High school student-athletes.
+- Parents and families.
+- Students managing their own recruiting process.
+
+The experience should be:
+
+- Easy to understand.
+- Visually appealing.
+- Self-guided.
+- Intuitive for someone who is not an expert in college recruiting.
+- Useful from freshman through senior year.
+- Designed to encourage students to take ownership.
+
+A student or family should be able to purchase the dashboard, make their own copy, and use it independently.
+
+**PRODUCT B: SCHOOL / INSTITUTIONAL DASHBOARD**
+
+Target audience:
+
+- High schools.
+- Athletic directors.
+- School counselors.
+- College and career readiness teams.
+- Coaches and school administrators.
+
+This version should support:
+
+- School-wide implementation.
+- Student progress monitoring.
+- Staff oversight.
+- Accountability.
+- Program reporting.
+- Identification of gaps in student readiness.
+- Integration into existing College & Career Readiness programming.
+
+Think about how an individual student dashboard could eventually connect to a school-level master tracker or reporting system.
+
+Do not assume that sharing one spreadsheet with an entire school is the best solution. Consider student privacy, permissions, scalability, and ease of administration.
+
+Help me identify which components should be universal and which should be specific to the institutional version.
+
+## 5. GOOGLE SHEETS DESIGN REQUIREMENTS
+
+I want this to feel like a professionally designed digital product, not a generic Google spreadsheet.
+
+Consider using:
+
+- A clean, modern dashboard interface.
+- Navigation links between tabs.
+- Dropdown menus.
+- Checkboxes.
+- Progress bars.
+- Conditional formatting.
+- Automated calculations.
+- Data validation.
+- Status indicators.
+- Dynamic summaries.
+- Visual charts where appropriate.
+- Protected formula cells.
+- Clearly identified student input fields.
+- Resource hyperlinks.
+- Automated reminders or next-step indicators where feasible.
+
+Use Google Sheets formulas wherever possible.
+
+Google Apps Script can be used when it materially improves the product, but avoid unnecessary technical complexity.
+
+Every formula, dropdown, checkbox, and automated function should have a specific purpose.
+
+**Branding:**\
+Use the College Recruiting Standard brand identity:
+
+- Navy
+- Gold
+- White
+- Charcoal
+
+The visual experience should be professional, organized, consistent, and student-friendly.
+
+## 6. PRODUCT ARCHITECTURE: BUILD TAB BY TAB
+
+This is extremely important.
+
+I do NOT want you to try to build the entire dashboard at once.
+
+We will develop this one tab at a time.
+
+For every tab, I want you to help me work through:
+
+1. Purpose: Why does this tab exist?
+2. User experience: What should the student or staff member see?
+3. Layout: How should the tab be organized?
+4. Data structure: What information needs to be captured?
+5. Functionality: What should be automated?
+6. Formulas: What formulas are required?
+7. Navigation: How does this connect to other tabs?
+8. Design: How should it look?
+9. Testing: How do we verify it works?
+
+When we complete a tab, we will test it before moving forward.
+
+Keep track of decisions, data structures, named ranges, formulas, and dependencies established in previous tabs. Do not break previously completed functionality when developing subsequent tabs.
+
+## 7. YOUR ROLE AS MY DEVELOPMENT PARTNER
+
+I want you to be proactive, but not take control of the product vision away from me.
+
+Follow these guidelines:
+
+- Think like a product developer, not just a spreadsheet expert.
+- Challenge ideas when there is a better or more efficient approach.
+- Identify opportunities for automation.
+- Keep the student experience at the center.
+- Avoid unnecessary complexity.
+- Prioritize usability over impressive but unnecessary features.
+- Think about how the product can scale commercially.
+- Distinguish between features that are essential for launch and features that can be added later.
+- Never assume that a feature belongs in the product just because it is technically possible.
+- Do not invent framework content. Ask me when information is missing.
+- Preserve the terminology and intellectual property of the College Recruiting Readiness Framework.
+
+When providing technical instructions, be extremely specific. Tell me exactly:
+
+- Which tab to open.
+- Which cells to use.
+- What to type.
+- What formula to paste.
+- How to configure dropdowns or checkboxes.
+- How to format the cells.
+- How to test the result.
+
+Assume I am comfortable working in Google Sheets but am not an advanced spreadsheet developer.
+
+## 8. COMMERCIAL PRODUCT THINKING
+
+We are building something that will eventually be sold.
+
+Keep these considerations in mind throughout development:
+
+**For the DIY version:**
+
+- Easy onboarding.
+- Simple setup instructions.
+- A student-facing experience.
+- Clear instructions and navigation.
+- Minimal technical maintenance.
+- Ability to make a fresh copy for each student.
+
+**For the institutional version:**
+
+- Multi-student oversight.
+- Reporting capabilities.
+- Staff usability.
+- Implementation support.
+- Scalability.
+- Potential customization for individual schools.
+
+Think about product differentiation, licensing, and opportunities to package the dashboard with:
+
+- CRS Toolkits.
+- Educational videos.
+- Student workshops.
+- Parent education.
+- Coach professional development.
+- School implementation services.
+- The Recruit Ready Institutional Audit.
+
+The dashboard should become a core component of the larger College Recruiting Readiness ecosystem.
+
+## 9. YOUR FIRST ASSIGNMENT
+
+Before building anything, I want you to help me establish the product architecture.
+
+Please provide:
+
+**A. Product Architecture**
+
+Recommend the overall structure of the Google Sheets workbook.
+
+**B. Recommended Tab List**
+
+Identify every recommended tab, its purpose, primary users, and how it connects to the other tabs.
+
+Separate essential launch tabs from future enhancements.
+
+**C. User Experience**
+
+Explain how a student would navigate the dashboard from the moment they open it through their four years of high school.
+
+**D. Data Architecture**
+
+Explain how information should flow between tabs, including which information should be entered manually and which should be calculated automatically.
+
+**E. Commercial Structure**
+
+Explain how we could build one core product that supports both DIY and institutional versions without creating two completely separate products.
+
+**F. Development Sequence**
+
+Recommend the order in which we should build the tabs, identifying dependencies.
+
+**G. Potential Challenges**
+
+Identify limitations of Google Sheets, especially regarding multi-user access, student privacy, automation, and institutional scalability.
+
+### FINAL INSTRUCTION
+
+Do not start writing formulas or building tabs yet.
+
+First, help me think through the architecture and make sure we are building the right product.
+
+I want this to be a practical, scalable, professionally designed tool that makes the College Recruiting Readiness Framework actionable.
+
+**The ultimate goal:**
+
+A student-athlete should be able to open this dashboard at any point in their high school journey and immediately understand where they stand, what they need to learn, what actions they need to take, and how to move forward.
+
+This should make college recruiting readiness more systematic, accessible, measurable, and equitable.
+
+## **My recommendation: One additional strategic consideration**
+
+I would be intentional about separating the dashboard into three layers:
+
+Layer 1 · Student experience
+
+**The Front End**
+
+Dashboard, progress, learning, assignments, resources, and action steps.
+
+Layer 2 · Framework engine
+
+**The Operating System**
+
+Seven levels, sixteen steps, toolkits, completion criteria, resource links, assessments, and calculations.
+
+Layer 3 · Institutional experience
+
+**The Reporting System**
+
+Student rosters, completion rates, readiness indicators, staff oversight, and school-wide reporting.
+
+This separation is important because it allows you to build the student experience first without sacrificing the eventual institutional product.
+
+**One other thought:** I would avoid making this a traditional grade-level checklist. Students don't all begin their recruiting journey at the same time. The dashboard should track progression through the framework, while also showing the student's current grade and relevant timelines.
+
+That makes it useful for a freshman just starting out and a junior who is playing catch-up.
+
+My suggested first tab to develop after Claude completes the architecture is the **HOME / STUDENT DASHBOARD**. It establishes the entire user experience.
+
+I can also help you develop the actual Google Sheets tabs, formulas, and automation one at a time as you build this product.
+
+📊Develop the dashboard tab by tabTap to set up

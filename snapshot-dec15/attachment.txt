@@ -1,0 +1,409 @@
+O.W.N ID
+
+Athlete Development Wheel — Product Overview & Implementation Draft
+
+1. Purpose and Vision
+
+O.W.N ID is an interactive Athlete Development Wheel designed to help student-athletes better understand who they are as athletes, how they currently evaluate their abilities, and where opportunities for growth exist.
+
+It is more than a performance tracker or a traditional athlete evaluation.
+
+O.W.N ID uses a self-assessment and coach-assessment model to provide two perspectives of the same athlete:
+
+* The Athlete’s Perspective: How the student-athlete evaluates their own strengths, abilities, and development.
+* The Coach’s Perspective: How the athlete’s coach evaluates those same characteristics based on their observations and experience working with the athlete.
+
+When both assessments are completed, the two profiles are displayed together on one interactive wheel. The comparison allows athletes to identify areas of agreement, differences in perception, and opportunities for development.
+
+The ultimate goal is to help athletes:
+
+Understand themselves. Recognize their strengths. Identify opportunities. Own their development.
+
+⸻
+
+2. The Eight-Area Assessment Structure
+
+Every sport uses the same eight-spoke wheel.
+
+The first two categories are universal across all sports. The remaining six are customized to reflect the specific skills and demands of each sport.
+
+Universal Categories
+
+1. Attitude
+2. Coachability
+
+Sport-Specific Categories
+
+* Two technical/skill-based categories
+* Two strategy/game awareness categories
+* Two athleticism/physical performance categories
+
+This creates consistency across the O.W.N ID platform while ensuring that each sport is evaluated using relevant characteristics.
+
+3. Universal Assessment Categories
+
+1. Attitude
+
+Evaluates the athlete’s mindset, commitment, competitiveness, accountability, resilience, work ethic, and response to adversity.
+
+Considerations:
+
+* Demonstrates consistent effort and commitment.
+* Competes with a positive and determined mindset.
+* Takes responsibility for performance and behavior.
+* Responds constructively to mistakes and challenges.
+* Demonstrates a willingness to improve.
+
+2. Coachability
+
+Evaluates the athlete’s ability to receive instruction, accept feedback, make adjustments, and apply coaching.
+
+Considerations:
+
+* Listens attentively to instruction.
+* Accepts constructive feedback.
+* Applies coaching points during practice and competition.
+* Makes adjustments when necessary.
+* Demonstrates a willingness to learn and improve.
+
+These two categories remain identical across every sport.
+
+⸻
+
+4. Sport-Specific Assessment Categories
+
+The following categories establish the initial O.W.N ID sport library. Each sport should use six unique categories in addition to Attitude and Coachability.
+
+Soccer
+
+Technical / Skill
+
+1. Ball Control & First Touch
+2. Passing, Dribbling & Finishing
+
+Strategy / Game Awareness
+3. Field Vision & Awareness
+4. Tactical Understanding & Decision-Making
+
+Athleticism
+5. Speed & Acceleration
+6. Endurance & Work Rate
+
+Lacrosse
+
+Technical / Skill
+
+1. Stick Skills & Ball Control
+2. Passing, Catching & Shooting
+
+Strategy / Game Awareness
+3. Field Vision & Situational Awareness
+4. Offensive & Defensive IQ
+
+Athleticism
+5. Speed, Agility & Quickness
+6. Strength, Balance & Physicality
+
+Basketball
+
+Technical / Skill
+
+1. Ball Handling & Control
+2. Shooting, Passing & Finishing
+
+Strategy / Game Awareness
+3. Court Vision & Decision-Making
+4. Offensive & Defensive IQ
+
+Athleticism
+5. Speed, Quickness & Agility
+6. Explosiveness & Vertical Athleticism
+
+Football
+
+Technical / Skill
+
+1. Position-Specific Technique
+2. Execution & Fundamentals
+
+Strategy / Game Awareness
+3. Football IQ & Situational Awareness
+4. Play Recognition & Decision-Making
+
+Athleticism
+5. Speed, Acceleration & Agility
+6. Strength, Power & Explosiveness
+
+Baseball
+
+Technical / Skill
+
+1. Hitting & Plate Discipline
+2. Fielding, Throwing & Position Skills
+
+Strategy / Game Awareness
+3. Baseball IQ & Situational Awareness
+4. Pitch Recognition & Decision-Making
+
+Athleticism
+5. Speed, Agility & Quickness
+6. Strength, Power & Rotational Explosiveness
+
+Softball
+
+Technical / Skill
+
+1. Hitting & Plate Discipline
+2. Fielding, Throwing & Position Skills
+
+Strategy / Game Awareness
+3. Softball IQ & Situational Awareness
+4. Pitch Recognition & Decision-Making
+
+Athleticism
+5. Speed, Agility & Quickness
+6. Strength, Power & Explosiveness
+
+Volleyball
+
+Technical / Skill
+
+1. Passing & Ball Control
+2. Setting, Attacking & Serving
+
+Strategy / Game Awareness
+3. Court Awareness & Reading the Game
+4. Tactical Execution & Decision-Making
+
+Athleticism
+5. Vertical Jump & Explosiveness
+6. Speed, Agility & Reaction Time
+
+Track & Field
+
+Technical / Skill
+
+1. Event-Specific Technique
+2. Form, Mechanics & Execution
+
+Strategy / Game Awareness
+3. Race Strategy & Pacing
+4. Competitive Awareness & Tactical Execution
+
+Athleticism
+5. Speed, Power & Explosiveness
+6. Endurance & Work Capacity
+
+Swimming & Diving
+
+Technical / Skill
+
+1. Stroke Technique & Efficiency
+2. Starts, Turns & Finishes
+
+Strategy / Game Awareness
+3. Race Strategy & Pacing
+4. Competitive Awareness & Race Execution
+
+Athleticism
+5. Strength & Power
+6. Endurance & Body Control
+
+Tennis
+
+Technical / Skill
+
+1. Groundstrokes & Shot Execution
+2. Serve, Return & Net Play
+
+Strategy / Game Awareness
+3. Court Awareness & Shot Selection
+4. Match Strategy & Tactical Adaptability
+
+Athleticism
+5. Speed, Agility & Court Coverage
+6. Balance, Coordination & Explosiveness
+
+⸻
+
+5. Assessment Rating Scale
+
+Both the athlete and coach independently rate each of the eight categories using a consistent five-point scale.
+
+Rating	Description	Meaning
+1	Developing	Significant opportunity for improvement
+2	Emerging	Demonstrates some ability; consistency is developing
+3	Competent	Demonstrates an appropriate level of ability
+4	Strong	Consistently demonstrates a high level of ability
+5	Exceptional	Demonstrates an outstanding level of ability
+
+The ratings should reflect the athlete’s current abilities and behaviors, not their potential, recruiting level, or comparison to a specific college division.
+
+The platform should provide a short description and behavioral indicators for each assessment category to help users understand what they are evaluating.
+
+⸻
+
+6. The Two-Perspective Wheel
+
+The athlete completes their assessment first.
+
+The athlete can then invite their coach to complete a separate assessment using the same eight categories and five-point rating scale.
+
+The coach should not see the athlete’s ratings before submitting their own assessment. This helps preserve independent perspectives.
+
+Once both assessments are complete, Bullseye should generate an interactive comparison wheel with two overlaid profiles:
+
+* Athlete Self-Assessment
+* Coach Assessment
+
+The wheel should display all eight categories and clearly distinguish the two sets of ratings.
+
+The comparison should make it easy to identify:
+
+Areas of Alignment: Categories where the athlete and coach have similar perceptions.
+
+Athlete Self-Perception: Areas where the athlete rates themselves higher than their coach does.
+
+Coach-Identified Strengths: Areas where the coach recognizes strengths the athlete may not fully recognize.
+
+Development Opportunities: Areas where both perspectives identify room for improvement.
+
+The difference between the ratings should be displayed numerically for each category.
+
+A positive difference means the athlete rated themselves higher. A negative difference means the coach rated the athlete higher.
+
+A difference is not automatically good or bad. It is an opportunity for reflection and conversation.
+
+⸻
+
+7. Athlete Development Insights
+
+After both assessments are completed, the platform should generate a comparison summary.
+
+The summary should include:
+
+1. Areas of Alignment: Where the athlete and coach agree.
+2. Perception Gaps: Where their ratings differ.
+3. Recognized Strengths: Areas receiving strong ratings from either perspective.
+4. Shared Development Opportunities: Categories where both identify a need for improvement.
+5. Suggested Priorities: Areas the athlete may want to focus on moving forward.
+
+The platform should not automatically determine that one perspective is correct.
+
+The purpose is to encourage self-awareness, communication, and development.
+
+For categories with a rating difference of two or more points, provide an opportunity for the athlete and coach to add comments or context.
+
+⸻
+
+8. From Assessment to Action: The Development Plan
+
+O.W.N ID should not end with a completed wheel.
+
+The assessment should lead to an actionable development plan.
+
+After reviewing the comparison, the athlete should identify:
+
+* My biggest strength.
+* An area where my coach and I see things differently.
+* My biggest opportunity for improvement.
+* One area I want to prioritize over the next 90 days.
+
+The platform should allow athletes to create development goals connected to the eight assessment categories.
+
+Where possible, athletes should be able to revisit their wheel and complete another assessment to measure progress over time.
+
+Historical assessments should be saved so athletes can see how their perceptions, coach feedback, and development change.
+
+⸻
+
+9. Position-Specific Customization
+
+For sports with significantly different positions or event specialties, Bullseye should allow additional position-specific guidance.
+
+The core eight-category wheel should remain consistent within each sport.
+
+However, the descriptions and behavioral indicators can be customized based on position or event.
+
+Examples:
+
+* Soccer: Goalkeeper, defender, midfielder, forward.
+* Lacrosse: Goalie, defender, midfielder, attack.
+* Football: Quarterback, running back, receiver, offensive line, defensive positions.
+* Baseball: Pitcher, catcher, infield, outfield.
+* Softball: Pitcher, catcher, infield, outfield.
+* Volleyball: Setter, libero, outside hitter, middle blocker, opposite.
+
+For example, speed and athleticism may be evaluated differently for a soccer goalkeeper than for a forward. The underlying category remains the same, but the assessment criteria should reflect the position.
+
+⸻
+
+10. Product Design and Functional Requirements for Bullseye
+
+Please update the O.W.N ID experience to incorporate the following functionality:
+
+A. Sport Selection
+
+* Allow the athlete to select their sport.
+* Automatically load the appropriate eight assessment categories.
+* Allow position/event selection when applicable.
+
+B. Athlete Assessment
+
+* Display the eight categories in a consistent assessment experience.
+* Provide a five-point rating scale.
+* Include descriptions and behavioral indicators.
+* Generate the athlete’s individual development wheel.
+
+C. Coach Assessment
+
+* Allow the athlete to invite a coach.
+* Generate a separate assessment link or invitation.
+* Give the coach access to the same eight categories.
+* Keep the athlete’s ratings hidden until the coach submits their assessment.
+* Associate the coach’s completed assessment with the correct athlete and sport.
+
+D. Comparison Wheel
+
+* Overlay both assessments on one interactive wheel.
+* Clearly distinguish athlete and coach ratings.
+* Display numerical differences for each category.
+* Highlight areas of agreement and differences in perception.
+* Allow users to select individual categories to review additional information and comments.
+
+E. Development Insights
+
+* Generate an assessment comparison summary.
+* Identify strengths and development opportunities.
+* Allow comments and reflection.
+* Create an athlete development plan with goals and priorities.
+
+F. Progress Tracking
+
+* Save completed assessments.
+* Allow athletes to repeat assessments.
+* Preserve previous results.
+* Display changes in athlete and coach perceptions over time.
+* Allow new coach assessments when appropriate.
+
+⸻
+
+11. The O.W.N ID Philosophy
+
+O.W.N ID is designed to help student-athletes take ownership of their athletic identity and development.
+
+It recognizes that how athletes see themselves and how others see them may not always be the same.
+
+That difference can be valuable.
+
+A student-athlete who believes they are an exceptional communicator may discover that their coach sees an opportunity for growth. Another athlete may underestimate their leadership, athleticism, or tactical understanding.
+
+Both situations create opportunities for learning.
+
+O.W.N ID is not designed to predict a recruiting division, assign a recruiting ranking, or determine an athlete’s future ceiling.
+
+It is designed to help athletes become more self-aware, better understand their strengths, recognize areas for improvement, and take ownership of their next steps.
+
+O.W.N ID
+
+Know Yourself. Understand Your Game. Own Your Development.

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>College Visit Card Deck · College Recruiting Standard</title>
+<style>
+:root{--navy:#14264A;--navy2:#1E3560;--gold:#C9A54E;--gold2:#E6D3A0;--teal:#2F6E6A;--cream:#FBF8F1;--ink:#1F2937;--mute:#6B7280;--line:#E7E1D3}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#F3EFE6}
+button,input,select,textarea{font:inherit}
+.top{background:var(--navy);color:#fff;padding:18px 20px 16px;border-bottom:4px solid var(--gold)}
+.top .in{max-width:1120px;margin:0 auto;display:flex;gap:14px;align-items:center}
+.top img{width:44px;height:auto}
+.top h1{margin:0;font-size:22px;letter-spacing:.3px}
+.top .sub{color:var(--gold2);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin-top:3px}
+.top .priv{margin-left:auto;font-size:12px;color:#C9D2E3;text-align:right;max-width:240px}
+main{max-width:1120px;margin:0 auto;padding:16px 16px 90px}
+.school{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.school label{font-size:12px;font-weight:700;letter-spacing:.8px;color:var(--mute);text-transform:uppercase}
+.school select,.school input{border:1px solid #CFC7B4;border-radius:8px;padding:7px 9px;background:#fff}
+.btn{border:0;border-radius:8px;padding:8px 13px;font-weight:600;cursor:pointer;background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--navy);border:1px solid #CFC7B4}
+.btn.sm{padding:5px 9px;font-size:13px}
+.btn:focus-visible,.chip:focus-visible,.qline:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tabs{display:flex;gap:6px;margin:16px 0 12px;flex-wrap:wrap}
+.tab{border:1px solid #CFC7B4;background:#fff;color:var(--navy);border-radius:999px;padding:8px 15px;font-weight:700;cursor:pointer}
+.tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--gold);color:var(--navy);font-size:12px}
+.lead{font-size:14px;color:var(--mute);margin:0 0 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid #CFC7B4;background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--navy);font-weight:600}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--cream);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12);display:flex;flex-direction:column;min-height:330px;border:1px solid #E2D9C3}
+.card .hd{background:var(--navy);color:#fff;text-align:center;padding:12px 10px 0}
+.card .hd b{display:block;font-size:20px;letter-spacing:.5px}
+.card .hd i{display:block;font-style:normal;font-size:9.5px;letter-spacing:1.4px;color:#C9D2E3;margin-top:2px}
+.card .band{background:var(--navy2);color:var(--gold);font-weight:800;font-size:11px;letter-spacing:1.2px;text-align:center;padding:7px 8px;margin:10px -10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.card.start .hd,.card.start .band{background:var(--teal)}
+.card.start .band{color:#fff;background:#26605C}
+.card.how .hd,.card.how .band{background:var(--gold);color:var(--navy)}
+.card.how .hd i{color:var(--navy)}
+.card .bd{padding:12px 12px 6px;flex:1}
+.qline{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:0;border-left:3px solid var(--gold);padding:5px 6px 5px 8px;margin:0 0 6px;font-size:13.5px;line-height:1.35;color:var(--ink);cursor:pointer;border-radius:0 6px 6px 0}
+.qline:hover{background:#F3EAD3}
+.qline .mk{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--navy);margin-top:1px}
+.qline.on{background:#F1E4BF}
+.qline.on .mk{background:var(--gold)}
+.qline.ro{cursor:default}.qline.ro:hover{background:transparent}
+.asklbl{font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--teal);margin:2px 0 4px}
+.cue{font-style:italic;color:#374151;font-size:13.5px;line-height:1.45}
+.card .ft{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-top:1px dashed #D8CDB2;font-size:10px;letter-spacing:1px;color:var(--navy);font-weight:800}
+.card .ft span:last-child{color:var(--mute)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.panel h2{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.panel h3{margin:14px 0 6px;font-size:13px;letter-spacing:1px;color:var(--teal);text-transform:uppercase}
+.item{border-left:3px solid var(--gold);padding:8px 10px;margin:0 0 10px;background:#FBF8F1;border-radius:0 8px 8px 0}
+.item .row{display:flex;gap:10px;align-items:flex-start}
+.item .q{flex:1;font-weight:600;font-size:14.5px}
+.item textarea,.mir textarea{width:100%;margin-top:7px;border:1px solid #D6CDB8;border-radius:8px;padding:8px;min-height:52px;resize:vertical;background:#fff}
+.item.asked .q{color:#4B5563}
+.ckl{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);white-space:nowrap}
+.ckl input{width:17px;height:17px;accent-color:var(--teal)}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:16px;line-height:1}
+.empty{text-align:center;color:var(--mute);padding:28px 10px}
+.tip{background:#EEF6F5;border:1px solid #CBE3E0;color:#1F4B48;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.bar{height:8px;background:#EDE6D4;border-radius:99px;overflow:hidden;margin:8px 0 2px}.bar>div{height:100%;background:var(--teal)}
+.gut{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.gut button{width:38px;height:38px;border-radius:8px;border:1px solid #CFC7B4;background:#fff;font-weight:700;cursor:pointer;color:var(--navy)}
+.gut button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.next{border:2px solid var(--gold);background:#FFFBF0}
+.next a{display:inline-block;margin-top:8px;text-decoration:none}
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.open{display:flex}
+.modal .box{width:min(340px,100%)}
+.modal .acts{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 14px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.printonly{display:none}
+@media (max-width:600px){.top .priv{display:none}.card{min-height:0}}
+@media print{
+ body{background:#fff}.top,.school,.tabs,.noprint,.crr-hub-back{display:none!important}
+ main{padding:0}.panel{border:0;padding:0}.item{break-inside:avoid;background:#fff}
+ .item textarea{border:0;border-bottom:1px solid #999;border-radius:0;min-height:48px}
+ .printonly{display:block}#tab-deck,#tab-mirror{display:none!important}#tab-list{display:block!important}
+}
+</style></head>
+<body>
+<header class="top"><div class="in">
+ <img src="__LOGO__" alt="College Recruiting Standard shield">
+ <div><h1>College Visit Card Deck</h1><div class="sub">Informed &amp; Organized · Smart Recruit Cards · 47 cards · __NQ__ questions</div></div>
+ <div class="priv">Saved on this device only. Nothing is sent anywhere.</div>
+</div></header>
+<main>
+ <section class="school" aria-label="Which school">
+  <label for="sel">Visiting</label>
+  <select id="sel"></select>
+  <button class="btn sm gold" id="add">+ Add a school</button>
+  <label for="vdate">Visit date</label><input type="date" id="vdate">
+  <button class="btn sm ghost" id="ren">Rename</button>
+  <button class="btn sm ghost" id="del">Remove</button>
+ </section>
+
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-t="deck" aria-selected="true">1 · The Deck</button>
+  <button class="tab" role="tab" data-t="list" aria-selected="false">2 · My Question List<span class="n" id="nlist">0</span></button>
+  <button class="tab" role="tab" data-t="mirror" aria-selected="false">3 · Look in the Mirror</button>
+ </div>
+
+ <section id="tab-deck">
+  <p class="lead">Pull the suit that matches who you're about to talk to. Tap a question to add it to your list for this school. Aim for 2–3 per conversation.</p>
+  <div class="chips" id="chips"></div>
+  <div class="noprint" style="margin:-4px 0 12px"><button class="btn sm" id="draw">🎴 Draw a random card</button></div>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <section id="tab-list" hidden>
+  <div class="printonly"><h2 id="ptitle"></h2></div>
+  <div class="tip noprint">Ask 2–3 questions per conversation. Don't interrogate. Tick each one once it's asked and jot the answer while it's fresh.</div>
+  <div class="panel"><div id="list"></div>
+   <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+    <button class="btn sm" id="print">🖨 Print my list</button>
+    <button class="btn sm ghost" id="tomirror">Next: Look in the Mirror →</button>
+   </div></div>
+ </section>
+
+ <section id="tab-mirror" hidden>
+  <div class="tip">Pull these the night after a visit, while it's fresh. The numbers matter, but so does your gut.</div>
+  <div class="panel mir" id="mirror"></div>
+  <div class="panel next noprint">
+   <h2>Score it the same day</h2>
+   <p style="margin:4px 0 0;font-size:14px">Enter this visit in the <b>Campus Visit Scorecard</b> on your dashboard (Recruiting → Visits), so you can compare every school on the same six areas when it's time to decide in Step 12.</p>
+   <a class="btn" href="https://claude.ai/artifact/FaV7nHEjoS2vDmgnTZFrQp" target="_blank" rel="noopener">Open my dashboard ↗</a>
+   <a class="btn ghost" href="https://claude.ai/artifact/4bGEUgdxPU12NCeH94yzNf" target="_blank" rel="noopener">Back to Lesson 11 ↗</a>
+  </div>
+ </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Random card"><div class="box"><div id="mcard"></div>
+ <div class="acts"><button class="btn gold" id="again">Draw another</button><button class="btn ghost" id="close" style="background:#fff">Close</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const SUITS=__SUITS__, CARDS=__CARDS__, KEY="crs:visitdeck:v1";
+const ORDER=["acad","ath","life","adm","aid","prof","stu","mirror"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={v:1,schools:[],cur:null}, tab="deck", suit="all";
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&Array.isArray(p.schools))S=p;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const cur=()=>S.schools.find(s=>s.id===S.cur)||null;
+const qid=(ci,qi)=>"c"+(ci+1)+"q"+(qi+1);
+function qtext(id){const m=/^c(\d+)q(\d+)$/.exec(id);if(!m)return null;const c=CARDS[+m[1]-1];return c&&c[2]==="q"?{card:c,ci:+m[1]-1,text:c[3][+m[2]-1]}:null;}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1600);}
+
+function cardHTML(c,ci){
+ const [sk,sub,kind,body]=c, su=SUITS[sk], s=cur();
+ let bd="";
+ if(kind==="how") bd=body.map(t=>`<div class="qline ro"><span>${esc(t)}</span></div>`).join("");
+ else if(kind==="start") bd=`<div class="asklbl">ASK THESE OF</div><p style="margin:0 0 12px;font-size:14px">${esc(body[0])}</p><div class="asklbl">COACHING CUE</div><div class="cue">${esc(body[1])}</div>`;
+ else if(sk==="mirror") bd=body.map(t=>`<div class="qline ro"><span>${esc(t)}</span></div>`).join("")+`<p style="font-size:12px;color:var(--mute);margin:6px 0 0">Answer these in tab 3, Look in the Mirror.</p>`;
+ else bd=body.map((t,qi)=>{const id=qid(ci,qi),on=s&&s.picks.includes(id);
+   return `<button class="qline${on?" on":""}" data-q="${id}" aria-pressed="${!!on}"><span class="mk" aria-hidden="true">${on?"✓":"+"}</span><span>${esc(t)}</span></button>`}).join("");
+ return `<article class="card ${kind}" aria-label="${esc(su[0]+": "+sub)}"><div class="hd"><b>${esc(su[0])}</b><i>${esc(su[1])}</i><div class="band">${esc(sub)}</div></div><div class="bd">${bd}</div><div class="ft"><span>SMART RECRUIT CARDS</span><span>${String(ci+1).padStart(2,"0")} / 47</span></div></article>`;
+}
+function renderSchool(){
+ const sel=$("#sel"), s=cur();
+ sel.innerHTML=S.schools.length?S.schools.map(x=>`<option value="${x.id}"${x.id===S.cur?" selected":""}>${esc(x.name)}</option>`).join(""):`<option value="">No school yet</option>`;
+ sel.disabled=!S.schools.length; ["#vdate","#ren","#del"].forEach(q=>$(q).disabled=!s);
+ $("#vdate").value=s&&s.date||"";
+ $("#nlist").textContent=s?s.picks.length:0;
+}
+function renderDeck(){
+ const counts={};CARDS.forEach(c=>counts[c[0]]=(counts[c[0]]||0)+1);
+ $("#chips").innerHTML=[["all","All 47"],["how","How to use"]].concat(ORDER.map(k=>[k,SUITS[k][0][0]+SUITS[k][0].slice(1).toLowerCase()+" · "+counts[k]])).map(([k,l])=>`<button class="chip" data-s="${k}" aria-pressed="${suit===k}">${esc(l)}</button>`).join("");
+ $("#grid").innerHTML=CARDS.map((c,i)=>suit==="all"||c[0]===suit?cardHTML(c,i):"").join("");
+}
+function renderList(){
+ const s=cur(), el=$("#list");
+ if(!s){el.innerHTML=`<div class="empty">Add the school you're visiting, then tap questions in The Deck to build your list.</div>`;return;}
+ $("#ptitle").textContent="Questions for "+s.name+(s.date?" · visit "+s.date:"");
+ if(!s.picks.length){el.innerHTML=`<h2>${esc(s.name)}</h2><div class="empty">No questions yet. Go to The Deck and tap the ones you want to ask.</div>`;return;}
+ const asked=s.picks.filter(id=>s.asked[id]).length;
+ let h=`<h2>${esc(s.name)}</h2><div style="font-size:13px;color:var(--mute)">${asked} of ${s.picks.length} asked</div><div class="bar"><div style="width:${Math.round(100*asked/s.picks.length)}%"></div></div>`;
+ ORDER.forEach(k=>{const ids=s.picks.filter(id=>{const q=qtext(id);return q&&q.card[0]===k;});if(!ids.length)return;
+  h+=`<h3>${esc(SUITS[k][0])} <span style="color:var(--mute);font-weight:600;letter-spacing:.5px">· ${esc(SUITS[k][1].replace("ASK · ","ask "))}</span></h3>`;
+  ids.forEach(id=>{const q=qtext(id),a=!!s.asked[id];
+   h+=`<div class="item${a?" asked":""}"><div class="row"><label class="ckl"><input type="checkbox" data-ask="${id}"${a?" checked":""}><span class="sr">Asked: </span>Asked</label><div class="q">${esc(q.text)}</div><button class="x noprint" data-rm="${id}" aria-label="Remove question">✕</button></div><textarea data-ans="${id}" placeholder="What did they say?" aria-label="Answer">${esc(s.ans[id]||"")}</textarea></div>`;});});
+ el.innerHTML=h;
+}
+function renderMirror(){
+ const s=cur(), el=$("#mirror");
+ if(!s){el.innerHTML=`<div class="empty">Add the school you visited first.</div>`;return;}
+ let h=`<h2>Look in the mirror: ${esc(s.name)}</h2>`;
+ CARDS.forEach((c,ci)=>{if(c[0]!=="mirror"||c[2]!=="q")return;h+=`<h3>${esc(c[1])}</h3>`;
+  c[3].forEach((t,qi)=>{const id=qid(ci,qi);h+=`<div class="item"><div class="q">${esc(t)}</div><textarea data-mir="${id}" aria-label="${esc(t)}">${esc(s.mirror[id]||"")}</textarea></div>`;});});
+ h+=`<h3>Gut check</h3><div style="font-size:14px">Right now, how strong a fit does this school feel? (1 = not for me, 10 = I could thrive here)</div><div class="gut" role="group" aria-label="Gut check 1 to 10">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-gut="${n}" aria-pressed="${s.gut===n}">${n}</button>`).join("")}</div>`;
+ el.innerHTML=h;
+}
+function render(){renderSchool();if(tab==="deck")renderDeck();if(tab==="list")renderList();if(tab==="mirror")renderMirror();}
+function setTab(t){tab=t;document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));["deck","list","mirror"].forEach(k=>$("#tab-"+k).hidden=k!==t);render();window.scrollTo(0,0);}
+function addSchool(){const n=(prompt("Which school are you visiting?")||"").trim().slice(0,80);if(!n)return null;
+ const s={id:"s"+Date.now().toString(36),name:n,date:"",picks:[],ans:{},asked:{},mirror:{},gut:null};S.schools.push(s);S.cur=s.id;save();render();return s;}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.classList.contains("tab"))return setTab(t.dataset.t);
+ if(t.dataset.s){suit=t.dataset.s;return renderDeck();}
+ if(t.dataset.q){let s=cur();if(!s){s=addSchool();if(!s)return;}
+  const i=s.picks.indexOf(t.dataset.q);if(i>=0)s.picks.splice(i,1);else{s.picks.push(t.dataset.q);toast("Added to your list for "+s.name);}
+  save();renderSchool();if($("#modal").classList.contains("open"))showDraw(drawn);else renderDeck();return;}
+ if(t.dataset.rm){const s=cur();s.picks=s.picks.filter(x=>x!==t.dataset.rm);delete s.ans[t.dataset.rm];delete s.asked[t.dataset.rm];save();render();return;}
+ if(t.dataset.gut){const s=cur();s.gut=+t.dataset.gut;save();renderMirror();return;}
+});
+document.addEventListener("change",e=>{const t=e.target,s=cur();
+ if(t.id==="sel"){S.cur=t.value;save();render();}
+ else if(t.id==="vdate"&&s){s.date=t.value;save();}
+ else if(t.dataset.ask&&s){s.asked[t.dataset.ask]=t.checked;save();renderList();}
+});
+document.addEventListener("input",e=>{const t=e.target,s=cur();if(!s)return;
+ if(t.dataset.ans){s.ans[t.dataset.ans]=t.value.slice(0,2000);save();}
+ if(t.dataset.mir){s.mirror[t.dataset.mir]=t.value.slice(0,2000);save();}
+});
+$("#add").onclick=addSchool;
+$("#ren").onclick=()=>{const s=cur();if(!s)return;const n=(prompt("Rename school",s.name)||"").trim().slice(0,80);if(n){s.name=n;save();render();}};
+$("#del").onclick=()=>{const s=cur();if(!s)return;if(!confirm("Remove "+s.name+" and its questions and answers from this device?"))return;S.schools=S.schools.filter(x=>x!==s);S.cur=S.schools[0]?S.schools[0].id:null;save();render();};
+$("#print").onclick=()=>window.print();
+$("#tomirror").onclick=()=>setTab("mirror");
+let drawn=-1;
+const pool=CARDS.map((c,i)=>i).filter(i=>CARDS[i][2]==="q"&&CARDS[i][0]!=="mirror");
+function showDraw(i){drawn=i;$("#mcard").innerHTML=cardHTML(CARDS[i],i);$("#modal").classList.add("open");}
+function draw(){let i;do{i=pool[Math.floor(Math.random()*pool.length)];}while(i===drawn&&pool.length>1);showDraw(i);}
+$("#draw").onclick=draw;$("#again").onclick=draw;
+$("#close").onclick=()=>{$("#modal").classList.remove("open");renderDeck();};
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal"){$("#modal").classList.remove("open");renderDeck();}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modal").classList.contains("open")){$("#modal").classList.remove("open");renderDeck();}});
+render();
+</script></body></html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask AI, the CRR Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach's clipboard, warm and direct; the student does the work, AI only coaches.
+   IDEA: a play card. Pick the play, fill in your part, hand the card to the AI.
+   PICTURE: the live prompt card itself, building as they type, gold-edged like the hub's tool cards.
+   COLOUR and TYPE: CRS navy, paper and gold (the hub's brand); IBM Plex Serif headings, Plex Sans body.
+   LAYOUT: task chips across the top, form left and prompt card right; stacks to form, then card, under 860px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F3EC,#0E1726);--card:light-dark(#FFFFFF,#16223A);--ink:light-dark(#152238,#EEF1F6);--body:light-dark(#33455F,#C9D3E2);
+--mute:light-dark(#5C6B82,#9AA8BE);--line:light-dark(#E2DCCD,#2A3A58);--navy:#10243E;--gold:#C8A44D;--goldink:light-dark(#86671C,#E2C673);
+--soft:light-dark(#FBF6E8,#1D2B45);--warn:light-dark(#8C3A3A,#F0A3A3);--ok:light-dark(#1F7A4D,#7FD1A6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'IBM Plex Serif',Georgia,serif;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:22px max(5vw,16px) 22px}
+.top .in{max-width:1180px;margin:0 auto}
+.mk{font-size:12px;font-weight:700;letter-spacing:.14em;color:#E9C964;margin:0 0 6px}
+.top h1{font-size:clamp(30px,5vw,42px);line-height:1.05}
+.top p.lead{margin:8px 0 0;color:#C9D3E2;max-width:720px}
+.chips{max-width:1180px;margin:18px auto 0;padding:0 max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px}
+.task{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}
+.task b{font-size:14.5px}.task small{font-size:12px;color:var(--mute)}
+.task[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold);background:var(--soft)}
+</style>
+<header class="top"><div class="in">
+  <p class="mk">COLLEGE RECRUITING READINESS · AI COACH PROMPTS</p>
+  <h1>Ask AI, the CRR way</h1>
+  <p class="lead">Pick what you're working on and fill in your part. This page writes a prompt that tells an AI to coach you using CRR's rules, not do the work for you. Copy it into the AI tool your school or family allows. Nothing you type here leaves this page.</p>
+</div></header>
+<nav class="chips" id="tasks" aria-label="What are you working on?"></nav>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(5vw,16px) 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.step{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--goldink);margin:0 0 4px}
+.panel h2{font-size:24px;line-height:1.15;margin-bottom:6px}
+.why{color:var(--body);font-size:14.5px;margin:0 0 14px}
+.f{margin:0 0 13px}
+.f label,.f .lb{display:block;font-size:13.5px;font-weight:600;margin:0 0 5px}
+.f .hint{font-size:12.5px;color:var(--mute);margin:4px 0 0}
+input[type=text],select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:8px 12px;font-size:13.5px;cursor:pointer;min-height:40px}
+.opt[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.count{font-size:12.5px;margin-top:4px;font-weight:600}
+.count.ok{color:var(--ok)}.count.warn{color:var(--warn)}
+.flag{display:none;background:var(--soft);border-left:4px solid var(--warn);border-radius:0 8px 8px 0;padding:9px 12px;font-size:13px;color:var(--body);margin:0 0 12px}
+.flag.on{display:block}
+</style>
+<main class="wrap">
+  <section class="panel" aria-labelledby="ttl">
+    <p class="step" id="stp"></p>
+    <h2 id="ttl"></h2>
+    <p class="why" id="why"></p>
+    <div id="form"></div>
+  </section>
+
+<style>
+.card{position:sticky;top:14px;background:var(--card);border:2px solid var(--gold);border-radius:14px;overflow:hidden}
+@media(max-width:860px){.card{position:static}}
+.ch{background:var(--navy);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ch b{font-size:12px;letter-spacing:.12em;color:#E9C964}
+.ch span{font-size:12.5px;color:#C9D3E2}
+pre{margin:0;padding:16px;white-space:pre-wrap;word-wrap:break-word;font:14px/1.55 'IBM Plex Sans',system-ui,sans-serif;color:var(--body);max-height:62vh;overflow:auto;background:var(--card)}
+pre .you{background:var(--soft);color:var(--ink);font-weight:600;border-radius:3px;padding:0 2px}
+.act{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);align-items:center}
+.btn{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:8px;padding:11px 16px;font-weight:600;cursor:pointer;min-height:44px}
+.btn.gh{background:transparent;color:var(--ink);border-color:var(--line)}
+.msg{font-size:13px;color:var(--ok);font-weight:600}
+.after{padding:12px 16px 16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--body)}
+.after b{color:var(--ink)}
+.after ol{margin:6px 0 0;padding-left:20px}.after li{margin-bottom:3px}
+.note{font-size:12px;color:var(--mute);padding:0 16px 14px;margin:0}
+</style>
+  <aside class="card" aria-label="Your prompt">
+    <div class="ch"><b>YOUR PROMPT</b><span id="wc"></span></div>
+    <pre id="out" aria-live="polite"></pre>
+    <div class="act">
+      <button class="btn" id="copy" type="button">Copy prompt</button>
+      <button class="btn gh" id="clear" type="button">Clear this task</button>
+      <span class="msg" id="cmsg" role="status"></span>
+    </div>
+    <div class="after"><b>Then:</b>
+      <ol id="then"></ol>
+    </div>
+    <p class="note">AI can be wrong. Recruiting rules change every year: confirm anything about eligibility, dates or visits with your school counselor and the NCAA or NAIA Eligibility Center.</p>
+  </aside>
+</main>
+
+<style>
+.foot{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:12.5px;color:var(--mute)}
+</style>
+<footer class="foot">College Recruiting Standard · College Recruiting Readiness · Prototype for review. Fields are remembered on this device only.</footer>
+
+<script>
+{
+const RULES = `Ground rules for you (the AI):
+- I'm a high school student-athlete following College Recruiting Readiness (CRR) from College Recruiting Standard.
+- Coach me. Don't do the work for me. Ask questions and give feedback so I can improve it myself. Only show an example if I ask for one.
+- Use plain, encouraging language, like a good coach. Keep each reply short.
+- Don't judge how talented I am or predict whether I'll play in college.
+- Don't name or recommend recruiting services or paid recruiting websites.
+- If anything involves eligibility, NCAA or NAIA rules, or recruiting dates, explain it in general terms and tell me to confirm it with my school counselor and the NCAA or NAIA Eligibility Center, because rules change every year.
+- Don't ask me for personal details like my address, phone number, school ID or passwords.`;
+
+const LEVELS = ["NCAA Division I","NCAA Division II","NCAA Division III","NAIA","Junior college","Not sure yet"];
+const v = (s, d) => (s && s.trim()) ? s.trim() : d;
+
+const T = [
+ { id:"email", name:"Check my coach email", step:"STEP 9 · SHARE YOUR STORY", title:"Check my coach email",
+   why:"Write it yourself first. The AI checks it against CRR's email rules and tells you what to fix. You make the changes.",
+   fields:[
+    {k:"kind",t:"opts",l:"What kind of email?",o:["Introduction","Follow-up","Before an event","After an event","Thank-you after a visit"]},
+    {row:[{k:"school",l:"College and team",p:"e.g. Salisbury University women's soccer"},{k:"sport",l:"Your sport and position",p:"e.g. soccer, center back"}]},
+    {row:[{k:"grad",l:"Grad year",p:"e.g. 2028"},{k:"level",t:"select",l:"Level of play",o:LEVELS}]},
+    {k:"draft",t:"area",l:"Paste your draft",p:"Subject: …\n\nCoach …,\n\n…",words:true}
+   ],
+   build:f=>{
+    const kind=v(f.kind,"Introduction");
+    const rules={
+     "Introduction":`- About 120 to 200 words.
+- A clear subject line: grad year, position, club or high school, and something specific like an upcoming event.
+- Who I am: name, grad year, position, school and club.
+- Why this program: something true only of this program (style of play, a major, something a player said). A coach can spot a copy-and-paste email in one line.
+- What I bring: one or two strengths, plus my academics.
+- Links and a next step: video, profile, schedule, and one question the coach can answer.
+- It should sound like me, not a parent.`,
+     "Follow-up":`- Lead with something new: a new video, a result, my grades, or an event where they can see me play.
+- Never just "Did you get my email?" A follow-up with nothing new is a reminder, and coaches skip reminders.
+- Short and specific to this program, ending with one question.`,
+     "Before an event":`- Sent about a week before the event.
+- Tells the coach exactly where to look: event name, field or court, team, jersey number and game times.
+- Short and specific to this program, with my video or profile link.`,
+     "After an event":`- Thank the coach, mention something specific from the event, and ask one question about next steps.
+- Short and specific to this program.`,
+     "Thank-you after a visit":`- Sent within two days of the visit.
+- Mentions something specific I saw or learned, and one reason the visit mattered to me.
+- Short, sincere and in my own words.`}[kind];
+    return `I'm writing a ${kind.toLowerCase()} email to a college coach at ${v(f.school,"[college and team]")}. I'm a ${v(f.grad,"[grad year]")} ${v(f.sport,"[sport and position]")}. The program is ${v(f.level,"[level of play]")}.
+
+Check my draft against these CRR email rules:
+${rules}
+
+Please:
+1. Tell me what's already working (one or two things).
+2. Go through the rules above and tell me which ones my draft misses, quoting the line that needs work.
+3. Give me the three most important fixes, most important first.
+4. Don't rewrite the email for me. I'll revise it and paste it back for another check.
+
+My draft:
+"""
+${v(f.draft,"[paste your draft here]")}
+"""
+
+${RULES}`},
+   then:["Paste the prompt into your AI tool and read the feedback.","Revise the email yourself, then paste it back and ask for another check.","Send it from your own email, then log it in your Communication Log."]},
+
+ { id:"call", name:"Practice a coach phone call", step:"STEP 9 · SHARE YOUR STORY", title:"Practice a coach phone call",
+   why:"The AI plays a college coach and asks the questions coaches almost always ask, one at a time. Answer out loud or by typing, then get feedback.",
+   fields:[
+    {row:[{k:"school",l:"College and team",p:"e.g. Messiah University men's soccer"},{k:"level",t:"select",l:"Level of play",o:LEVELS}]},
+    {row:[{k:"sport",l:"Your sport and position",p:"e.g. soccer, midfielder"},{k:"grad",l:"Grad year",p:"e.g. 2028"}]},
+    {k:"pitch",t:"area",l:"Your 30-second pitch (optional)",p:"Paste the pitch you built in Step 8, if you have it.",small:true},
+    {k:"nerve",t:"opts",l:"What do you want to work on most?",o:["Sounding confident","Why this program","Asking good questions","Talking about my academics"]}
+   ],
+   build:f=>`Let's practice a recruiting phone call. You play the head coach of ${v(f.school,"[college and team]")}, a ${v(f.level,"[level of play]")} program. I'm a ${v(f.grad,"[grad year]")} ${v(f.sport,"[sport and position]")}.
+
+How to run it:
+1. Open the call the way a real coach would.
+2. Ask me one question at a time and wait for my answer. Use the questions coaches almost always ask: Tell me about yourself. Why our program? What's your GPA? What are you working on in your game? Do you have any questions for me?
+3. Stay in character until I've answered all five. Ask a natural follow-up if my answer is vague.
+4. Then step out of character and give feedback: two things I did well, two things to improve, and one better way to phrase an answer I struggled with. I most want to work on: ${v(f.nerve,"sounding confident")}.
+5. Remind me that I should always have a question ready when a coach asks if I have any.
+${f.pitch&&f.pitch.trim()?`
+Here's my 30-second pitch, in case I use it when you say "Tell me about yourself":
+"""
+${f.pitch.trim()}
+"""
+`:""}
+Don't decide whether I'm good enough for this program. This is practice for how I communicate.
+
+${RULES}`,
+   then:["Paste the prompt and answer each question as if the coach were on the phone.","Practice the same call once more with your counselor or coach, using the feedback.","Write your best question for coaches somewhere you'll see it before a real call."]},
+
+ { id:"pitch", name:"Sharpen my 30-second pitch", step:"STEP 8 · BUILD YOUR BRAND", title:"Sharpen my 30-second pitch",
+   why:"What you say when a coach asks, “Tell me about yourself.” The AI checks it has the four parts and still sounds like you.",
+   fields:[
+    {k:"words3",l:"Your three words",p:"e.g. relentless, coachable, steady",hint:"The three honest words from your O.W.N. ID360."},
+    {row:[{k:"sport",l:"Your sport and position",p:"e.g. softball, catcher"},{k:"grad",l:"Grad year",p:"e.g. 2029"}]},
+    {k:"draft",t:"area",l:"Your pitch, as you'd say it",p:"Hi Coach, I'm …",words:true,small:true,target:[60,90]}
+   ],
+   build:f=>`Help me sharpen my 30-second pitch, what I say when a college coach asks "Tell me about yourself." I'm a ${v(f.grad,"[grad year]")} ${v(f.sport,"[sport and position]")}. The three words I want a coach to remember about me are: ${v(f.words3,"[three words]")}.
+
+CRR says a strong pitch covers four things, in about 30 seconds (roughly 60 to 90 words when spoken):
+- Who I am
+- What I bring
+- What I'm working on
+- What I'm looking for in a college and team
+It should sound like me talking, not a script, and match my three words.
+
+Please:
+1. Tell me which of the four parts are clear and which are missing or vague.
+2. Tell me whether it backs up my three words.
+3. Point out any line that sounds memorized or like bragging.
+4. Ask me one or two questions that would help me make it more specific.
+Don't rewrite it for me. I'll revise it and read it back to you.
+
+My pitch:
+"""
+${v(f.draft,"[paste your pitch here]")}
+"""
+
+${RULES}`,
+   then:["Revise your pitch yourself, then paste it back for another check.","Practice it out loud three times: with a parent, a coach and a friend.","Save the final version in your O.W.N. ID360."]},
+
+ { id:"visit", name:"Prepare my campus visit", step:"STEP 11 · VISIT CAMPUS", title:"Prepare my campus visit questions",
+   why:"Good visits start at home. The AI helps you turn what matters to you into questions for the people you'll meet.",
+   fields:[
+    {row:[{k:"school",l:"College",p:"e.g. McDaniel College"},{k:"kind",t:"select",l:"Kind of visit",o:["Unofficial visit","Official visit","Not sure"]}]},
+    {row:[{k:"sport",l:"Your sport",p:"e.g. lacrosse"},{k:"major",l:"Major you're interested in",p:"e.g. kinesiology, or undecided"}]},
+    {k:"who",t:"multi",l:"Who will you meet?",o:["Coaches","Admissions and financial aid","Professors","Current students and players"]},
+    {k:"matters",t:"area",l:"What matters most to you in a college?",p:"e.g. small classes, a coach who develops players, close enough for my family to watch",small:true},
+    {k:"known",t:"area",l:"What do you already know about this school? (optional)",p:"What you learned from your research or the College Fit Tool.",small:true}
+   ],
+   build:f=>`I'm preparing for an ${v(f.kind,"[unofficial or official]").toLowerCase()} campus visit to ${v(f.school,"[college]")}. I play ${v(f.sport,"[sport]")} and I'm interested in ${v(f.major,"[major]")}.
+
+What matters most to me: ${v(f.matters,"[what matters most]")}
+${f.known&&f.known.trim()?`What I already know about this school: ${f.known.trim()}\n`:""}
+I'll meet: ${(f.who&&f.who.length)?f.who.join(", "):"coaches, admissions and financial aid, professors, and current students and players"}.
+
+CRR's visit approach:
+- See a normal day, not just a tour: a class, a practice, a meal, a dorm.
+- Ask the "broken leg" question of myself: if I got injured tomorrow and never played here, would I still want to be at this school?
+- Score the visit the same day in six areas: Academic, Personal / Social, Athletic, Financial, Facilities, and Coach & program.
+
+Please:
+1. Ask me two or three questions first to understand what I'm looking for.
+2. Then help me write two or three questions for each group I'll meet, based on what matters to me. Make them specific to this school where you can, and tell me what I should look up myself first.
+3. Suggest what to watch for on campus in each of the six scoring areas.
+Remind me that visit rules and dates differ by level and I should confirm them with the coach.
+
+${RULES}`,
+   then:["Work through the AI's questions, then write your final questions on your phone.","Email the coach to confirm the visit and ask to sit in on a class and watch a practice.","Score the visit the same day in your Campus Visit Scorecard, and send a thank-you within two days."]},
+
+ { id:"event", name:"Is this event worth it?", step:"STEP 10 · BE SEEN", title:"Is this event worth it?",
+   why:"Camps and showcases cost real money. The AI walks you through CRR's five questions so you decide on purpose.",
+   fields:[
+    {row:[{k:"event",l:"Event",p:"e.g. Winter Multi-School ID Camp"},{k:"type",t:"select",l:"Type",o:["ID camp at one college","Multi-school ID camp","Clinic","Showcase","Tournament","Combine"]}]},
+    {row:[{k:"cost",l:"Total cost (entry, travel, hotel)",p:"e.g. $350"},{k:"grad",l:"Grad year",p:"e.g. 2028"}]},
+    {k:"schools",t:"area",l:"Schools on your list that will be there",p:"One per line. Leave blank if you don't know.",small:true},
+    {k:"contacted",t:"opts",l:"Have you emailed those coaches yet?",o:["Yes, all of them","Some of them","Not yet"]}
+   ],
+   build:f=>`Help me decide whether this recruiting event is worth it: ${v(f.event,"[event]")}, a ${v(f.type,"[type]").toLowerCase()}. Total cost for my family: ${v(f.cost,"[cost]")}. I'm a ${v(f.grad,"[grad year]")}.
+
+Schools on my college list that will be there:
+${v(f.schools,"I don't know yet.")}
+Have I emailed those coaches? ${v(f.contacted,"Not yet")}.
+
+CRR's five questions before signing up:
+1. Will coaches from schools on my list actually be there?
+2. Have I contacted those coaches yet?
+3. What does it cost for each school that will see me?
+4. How is it run? Will I get real playing time in front of coaches?
+5. Am I ready: registered, film sent, schools researched, goals set?
+
+Please walk me through the five questions one at a time, using what I've told you, and ask me for anything I left out. Then help me list what would make this event more worth it (for example, emailing coaches first). Note that a camp at a single college is often the best way to be evaluated by that college's staff. Help me think it through, but let me make the decision with my family.
+
+${RULES}`,
+   then:["Talk it through with your family before you pay.","If you go, add it to your Exposure Planner and email the coaches the week before.","Follow up with every coach who watched within 48 hours."]},
+
+ { id:"term", name:"Explain a recruiting term", step:"ANY STEP", title:"Explain a recruiting term or rule",
+   why:"Heard a word you don't know? The AI explains it in plain language, then you confirm rules with your counselor.",
+   fields:[
+    {k:"q",t:"area",l:"The term or question",p:"e.g. What's a quiet period? What does a core course mean?",small:true},
+    {row:[{k:"level",t:"select",l:"Level you're asking about",o:LEVELS},{k:"sport",l:"Your sport (optional)",p:"e.g. volleyball"}]},
+    {k:"grade",t:"opts",l:"Your grade",o:["9","10","11","12"]}
+   ],
+   build:f=>`Explain this college recruiting term or question in plain language for a high school student${f.grade?` in grade ${f.grade}`:""}: ${v(f.q,"[term or question]")}
+Level I'm asking about: ${v(f.level,"not sure yet")}.${f.sport&&f.sport.trim()?` My sport: ${f.sport.trim()}.`:""}
+
+Please:
+1. Explain it in three or four short sentences.
+2. Give me one simple example.
+3. Tell me if it works differently at other levels (NCAA Division I, II, III, NAIA, junior college).
+4. Tell me what I should do about it right now, if anything.
+If it involves a rule or a date, say clearly that rules change and I should confirm it with my school counselor and the NCAA or NAIA Eligibility Center.
+
+${RULES}`,
+   then:["Read the answer and look for the matching lesson in your hub.","Confirm any rule or date with your school counselor.","Add new words to the notes in your Tracker so you remember them."]},
+
+ { id:"habits", name:"Plan my habits this week", step:"STEP 4 · COMMIT TO THE PROCESS", title:"Plan my habits for this week",
+   why:"Motivation comes and goes. Habits keep you going. The AI helps you set one small habit for each commitment.",
+   fields:[
+    {row:[{k:"grade",t:"select",l:"Grade",o:["9","10","11","12"]},{k:"season",t:"select",l:"Right now I'm…",o:["In season","Out of season","In preseason"]}]},
+    {k:"low",t:"select",l:"Your lowest area on the Readiness Wheel",o:["Athletic development","Academics","Recruiting knowledge","Time management","Support system","Mental toughness","Health and wellness","Not sure"]},
+    {k:"week",t:"area",l:"What's your week like?",p:"e.g. practice Mon–Thu until 6, games Saturday, a chemistry test Friday",small:true},
+    {k:"now",t:"area",l:"Habits you already have (optional)",p:"e.g. I lift Tuesday and Thursday",small:true}
+   ],
+   build:f=>{
+    const g=v(f.grade,"10"); const tgt={"9":"about 30 minutes","10":"45 to 60 minutes","11":"60 to 90 minutes","12":"60 to 90 minutes"}[g];
+    return `Help me plan my habits for this week. I'm in grade ${g} and ${v(f.season,"in season").toLowerCase()}. My lowest area on the CRR Recruiting Readiness Wheel is ${v(f.low,"not sure")}.
+
+My week: ${v(f.week,"[your week]")}
+${f.now&&f.now.trim()?`Habits I already have: ${f.now.trim()}\n`:""}
+CRR's approach:
+- One habit for each of four commitments: my sport, my academics, my recruiting, and myself (sleep, balance, the people who matter). Not more.
+- Each habit is small, specific and scheduled (what, when, how long).
+- An if-then plan for busy weeks: "If ___ happens, then I'll ___."
+- Weekly Reps target for recruiting in grade ${g}: ${tgt}. In season, aim for about half. These are targets, not requirements.
+- My lowest Wheel area is usually where a new habit helps most.
+
+Please ask me two or three questions about my week first. Then help me choose one habit per commitment that fits my schedule, and one if-then plan. Keep it realistic. Don't give me a long list.
+
+${RULES}`},
+   then:["Write your four habits in your Tracker.","Check off each habit the days you do it.","Do the two-minute Three Habits check-in on Sunday night."]}
+];
+
+const KEY="crs:aiprompts:v1";
+let S={task:"email",data:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&x.data)S=x;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const cur=()=>T.find(t=>t.id===S.task)||T[0];
+const dat=()=>(S.data[S.task]=S.data[S.task]||{});
+const words=s=>(s||"").trim().split(/\s+/).filter(Boolean).length;
+
+function drawTasks(){
+  $("tasks").innerHTML=T.map(t=>`<button type="button" class="task" data-t="${t.id}" aria-pressed="${t.id===S.task}"><b>${esc(t.name)}</b><small>${esc(t.step.replace(/^STEP (\d+) · .*$/,"Step $1").replace("ANY STEP","Any step"))}</small></button>`).join("");
+}
+function field(fd){
+  const d=dat(), val=d[fd.k]??(fd.t==="multi"?[]:"");
+  const id="f_"+fd.k;
+  if(fd.t==="opts") return `<div class="f"><span class="lb" id="${id}">${esc(fd.l)}</span><div class="opts" role="group" aria-labelledby="${id}">${fd.o.map(o=>`<button type="button" class="opt" data-k="${fd.k}" data-v="${esc(o)}" aria-pressed="${val===o}">${esc(o)}</button>`).join("")}</div></div>`;
+  if(fd.t==="multi") return `<div class="f"><span class="lb" id="${id}">${esc(fd.l)}</span><div class="opts" role="group" aria-labelledby="${id}">${fd.o.map(o=>`<button type="button" class="opt" data-m="${fd.k}" data-v="${esc(o)}" aria-pressed="${val.includes(o)}">${esc(o)}</button>`).join("")}</div></div>`;
+  if(fd.t==="select") return `<div class="f"><label for="${id}">${esc(fd.l)}</label><select id="${id}" data-k="${fd.k}"><option value="">Choose…</option>${fd.o.map(o=>`<option ${val===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
+  if(fd.t==="area") return `<div class="f"><label for="${id}">${esc(fd.l)}</label><textarea id="${id}" data-k="${fd.k}" placeholder="${esc(fd.p||"")}" style="${fd.small?"min-height:84px":""}">${esc(val)}</textarea>${fd.words?`<p class="count" id="wc_${fd.k}"></p>`:""}${fd.hint?`<p class="hint">${esc(fd.hint)}</p>`:""}</div>`;
+  return `<div class="f"><label for="${id}">${esc(fd.l)}</label><input type="text" id="${id}" data-k="${fd.k}" value="${esc(val)}" placeholder="${esc(fd.p||"")}" autocomplete="off">${fd.hint?`<p class="hint">${esc(fd.hint)}</p>`:""}</div>`;
+}
+function drawForm(){
+  const t=cur();
+  $("stp").textContent=t.step; $("ttl").textContent=t.title; $("why").textContent=t.why;
+  $("form").innerHTML=`<p class="flag" id="pii" role="alert">Your text includes what looks like a phone number or email address. Consider taking it out before you paste the prompt into an AI tool.</p>`+
+    t.fields.map(fd=>fd.row?`<div class="row">${fd.row.map(field).join("")}</div>`:field(fd)).join("");
+  $("then").innerHTML=t.then.map(x=>`<li>${esc(x)}</li>`).join("");
+  update();
+}
+function update(){
+  const t=cur(), d=dat();
+  const p=t.build(d);
+  $("out").innerHTML=esc(p).replace(/\[[^\]\n]{2,60}\]/g,m=>`<span class="you">${m}</span>`);
+  $("wc").textContent=`${words(p)} words · ready to copy`;
+  t.fields.flatMap(fd=>fd.row||[fd]).filter(fd=>fd.words).forEach(fd=>{
+    const el=$("wc_"+fd.k); if(!el) return; const n=words(d[fd.k]);
+    const [lo,hi]=fd.target||(d.kind&&!/Introduction/.test(d.kind)?[40,150]:[120,200]);
+    el.textContent=n?`${n} words · CRR target ${lo}–${hi}`:""; el.className="count "+(n?(n>=lo&&n<=hi?"ok":"warn"):"");
+  });
+  const all=JSON.stringify(d);
+  $("pii").classList.toggle("on",/[\w.+-]+@[\w-]+\.[\w.]+/.test(all)||/(\d[\s().-]?){10}/.test(all));
+}
+
+document.addEventListener("click",e=>{
+  const tb=e.target.closest(".task");
+  if(tb){S.task=tb.dataset.t;save();drawTasks();drawForm();$("cmsg").textContent="";return;}
+  const o=e.target.closest(".opt");
+  if(o){const d=dat();
+    if(o.dataset.k){d[o.dataset.k]=d[o.dataset.k]===o.dataset.v?"":o.dataset.v;}
+    else{const k=o.dataset.m;const a=d[k]||[];d[k]=a.includes(o.dataset.v)?a.filter(x=>x!==o.dataset.v):[...a,o.dataset.v];}
+    save();drawForm();return;}
+});
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;dat()[k]=e.target.value;save();update();});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;dat()[k]=e.target.value;save();update();});
+$("copy").addEventListener("click",async()=>{
+  const txt=cur().build(dat());
+  try{await navigator.clipboard.writeText(txt);$("cmsg").textContent="Copied. Paste it into your AI tool.";}
+  catch(err){const r=document.createRange();r.selectNodeContents($("out"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("cmsg").textContent="Selected. Press Ctrl+C or Cmd+C to copy.";}
+});
+$("clear").addEventListener("click",()=>{S.data[S.task]={};save();drawForm();$("cmsg").textContent="Cleared.";});
+drawTasks();drawForm();
+}
+</script>
+</body>
+</html>
