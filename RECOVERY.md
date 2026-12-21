@@ -22,3 +22,6 @@ The percentages compare text in each saved file with the live hub. 100% means no
 1. **Now:** treat the live HTML as the source for lessons and guide pages. Make changes once and apply them to all four hubs.
 2. **After the Dec 18 Catoctin launch:** rebuild the dashboard source from `snapshot-dec15/` and bring it up to the live version, using `CRR_Toolkit_Review_Log.md` as the list of changes. Check it against the live dashboard screen by screen before any deploy.
 3. **From now on:** every deploy also commits the source files to this branch, so a workspace reset can't lose them again.
+
+## Add-ons applied to the live hubs (source here)
+- `addons/welcome.js` + `addons/patch.py` (Dec 21, 2026): Coach Stack's welcome letter. Shown once on first visit (localStorage `crs:welcome:v1`), then from a "Your welcome letter" card in My setup (calls `window.crsWelcome()`). `patch.py` inserts the card into the dashboard bundle and the script before the last `</body>`. Fold both into the dashboard source when it is rebuilt.
