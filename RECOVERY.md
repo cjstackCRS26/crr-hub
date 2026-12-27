@@ -25,3 +25,4 @@ The percentages compare text in each saved file with the live hub. 100% means no
 
 ## Add-ons applied to the live hubs (source here)
 - `addons/welcome.js` + `addons/patch.py` (Dec 21, 2026): Coach Stack's welcome letter. Shown once on first visit (localStorage `crs:welcome:v1`), then from a "Your welcome letter" card in My setup (calls `window.crsWelcome()`). `patch.py` inserts the card into the dashboard bundle and the script before the last `</body>`. Fold both into the dashboard source when it is rebuilt.
+- `addons/make_pilot.py` (Dec 27, 2026): makes a new sample pilot hub by copying `pilot-hubs/walkersville`, swapping the school name, the ten palette colors and the monogram mark (file and the copy embedded in pages), and adding a card to the sample-hubs landing page. Used for Springdale Preparatory School and Seneca Valley High School.
