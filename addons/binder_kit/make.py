@@ -32,8 +32,8 @@ URLS = {
 TABS = [
     ('Welcome & Quick Start', 'Start here. What this binder is and how to open the toolkit.',
      ['Welcome letter', "Counselor's Toolkit quick start (with QR code)", 'Contents']),
-    ('The Program', 'What O.W.N. Your Next is and how Impact Day is delivered.',
-     ['O.W.N. Your Next Impact Day one-pager']),
+    ('The Program', 'Why College Recruiting Readiness, and how Impact Day is delivered.',
+     ['Why CRR: the framework in brief', 'O.W.N. Your Next Impact Day one-pager', 'Full White Paper (on the flash drive, for school leaders)']),
     ('Staff Roles', 'How each adult supports the student\'s work in the hub.',
      ['Counselor one-pager', 'High school coach one-pager', 'Athletic director one-pager']),
     ("Counselor's Toolkit", 'The full toolkit, printed. The live version is always current.',
@@ -264,6 +264,60 @@ def start_here(files):
 <p style="font-size:11pt;line-height:1.5;color:{MUTE}">The folders match the binder's eight tabs. Print from here any time. For the newest version, use the live hub: <b style="color:{P}">{HUB}</b></p>
 {rows}</div>{foot()}</div>"""
 
+
+def why_crr():
+    stats = [('8,266,244', 'high school sports participants, 2024–25'),
+             ('554,298', 'NCAA student-athletes, about 7% of high school athletes'),
+             ('About 2%', 'of high school athletes receive athletics scholarships'),
+             ('400+', 'Division III schools, which offer no athletics scholarships')]
+    tiles = ''.join(f'<div style="flex:1;background:{PALE};border-radius:8px;padding:12px 14px"><p class="serif" style="font-size:22px;color:{P}">{a}</p><p style="font-size:10pt;line-height:1.35;color:{MUTE};margin-top:4px">{b}</p></div>' for a, b in stats)
+    principles = [('Education Before Promotion', 'We teach students to navigate recruiting. We never market athletes or promise outcomes.'),
+                  ('Every Athlete, Every Level', 'The future Division III athlete gets the same seriousness as the scholarship prospect.'),
+                  ('Academics Anchor Athletics', 'Eligibility, coursework and academic fit come first.'),
+                  ('Families as Partners', 'Families are built up deliberately, not treated as an audience.'),
+                  ('Integration, Not Addition', 'CRR rides structures the school already runs: advisory, counseling, team meetings, family nights.')]
+    pr = ''.join(f'<li style="margin:2px 0"><b>{a}.</b> {b}</li>' for a, b in principles)
+    p1 = f"""<div class="pg">{topbar('Why College Recruiting Readiness')}
+<div style="padding:.22in .75in 0;display:flex;flex-direction:column;gap:10px;font-size:10.5pt;line-height:1.45">
+<p>Schools already prepare students for admissions, financial aid, careers and the military. One pathway is still left to chance: the student-athlete's road to college runs through recruiting, with its own eligibility rules, timelines and money decisions. Families who know the system early benefit. Families who learn it late pay for it.</p>
+<div style="display:flex;gap:10px">{tiles}</div>
+<div style="border-top:4px solid {LB};background:#F7F5FB;padding:10px 16px;border-radius:6px"><p class="serif" style="font-size:14pt;line-height:1.35;color:{P}">College Recruiting Readiness is not another athletic initiative. It is an extension of College &amp; Career Readiness.</p></div>
+<div><p style="font-weight:700;color:{P};font-size:13pt">What CRR means</p>
+<p style="margin-top:4px">A student-athlete is College Recruiting Ready when they can navigate recruiting with clarity, confidence and integrity: they understand opportunity at every level, stay academically eligible, assess fit honestly, communicate professionally with college programs, compare offers and real cost, and make a values-based decision, with an informed family and a prepared school behind them.</p></div>
+<div style="display:flex;gap:12px">
+<div style="flex:1;border:1px solid {RULE};border-radius:8px;padding:12px 14px"><p style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:{B}">BENCHMARK 1 · START OF GRADE 11</p><p style="font-weight:700;color:{P};font-size:13pt;margin-top:2px">Recruit Ready</p><p style="font-size:10.5pt;margin-top:2px">Levels I–IV complete: eligible, self-aware, recruitable and presentable before the junior-year window opens.</p></div>
+<div style="flex:1;border:1px solid {RULE};border-radius:8px;padding:12px 14px"><p style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:{B}">BENCHMARK 2 · GRADUATION</p><p style="font-weight:700;color:{P};font-size:13pt;margin-top:2px">College Bound Ready</p><p style="font-size:10.5pt;margin-top:2px">An informed decision made and the transition prepared, whether to a college roster or another pathway.</p></div></div>
+<div><p style="font-weight:700;color:{P};font-size:13pt">The Five Guiding Principles</p><ul style="margin:4px 0 0;padding-left:18px;font-size:10pt;line-height:1.4">{pr}</ul></div>
+</div>{foot(right=VER + ' · Page 1 of 2')}</div>"""
+    lv = [('I', 'Launch', '1 Own the Process · 2 Know the Landscape', '9'),
+          ('II', 'Discover', '3 Define Your Purpose · 4 Commit to the Process', '9–10'),
+          ('III', 'Pathways', '5 Understand the Power of Academics · 6 Find Your Best Fit', '10'),
+          ('IV', 'Identity & Presence', '7 Be Recruitable · 8 Build Your Brand', '10–11'),
+          ('V', 'Exposure & Engagement', '9 Share Your Story · 10 Be Seen · 11 Visit Campus', '11'),
+          ('VI', 'Align & Commit', '12 Weigh Your Options & Select Best Fit', '11–12'),
+          ('VII', 'Transition', '13 Prepare for the Transition', '12')]
+    rows = ''.join(f'<tr><td style="padding:4px 10px;border-bottom:1px solid {RULE};font-weight:700;color:{P};white-space:nowrap">{a} · {html.escape(b)}</td><td style="padding:4px 10px;border-bottom:1px solid {RULE}">{html.escape(c)}</td><td style="padding:4px 10px;border-bottom:1px solid {RULE};text-align:center">{d}</td></tr>' for a, b, c, d in lv)
+    rows += f'<tr><td style="padding:6px 10px;font-weight:700;color:#fff;background:{P}">The Three Habits</td><td style="padding:6px 10px;background:{PALE}">Be Informed &amp; Organized · Be Realistic &amp; Resilient · Prioritize Health &amp; Wellness</td><td style="padding:6px 10px;text-align:center;background:{PALE}">Every grade</td></tr>'
+    roles = [('Students', 'own the work in the hub, Step by Step.'), ('Families', 'support the process without becoming it.'),
+             ('Coaches', 'give honest evaluation and sport-specific guidance.'), ('Counselors', 'keep academics and eligibility on track and ask the questions that keep students moving.'),
+             ('Athletic directors and leaders', 'protect the time, name the owners and celebrate every level of commitment.')]
+    rl = ''.join(f'<li style="margin:3px 0"><b>{a}</b> {b}</li>' for a, b in roles)
+    now = ['The Catoctin hub: 13 lessons, Intent to Play, college list and school research', "Counselor's Toolkit and the School Edition conversation cards", 'Role one-pagers for counselors, coaches, ADs, students and families', 'Winter Break Starter Plan, parent letter and feedback form']
+    later = ['Scorecards and a school dashboard', 'The annual Recruit Ready Audit', 'Coach Academy and Parent Academy sessions', 'Recruiting Night and Recruiting Week', 'Recruit Ready School recognition (Bronze to Platinum)']
+    li = lambda xs: ''.join(f'<li style="margin:3px 0">{html.escape(x)}</li>' for x in xs)
+    p2 = f"""<div class="pg">{topbar('The framework in brief')}
+<div style="padding:.22in .75in 0;display:flex;flex-direction:column;gap:10px;font-size:10.5pt;line-height:1.45">
+<div><p style="font-weight:700;color:{P};font-size:13pt">Seven Levels, Thirteen Steps and Three Habits</p>
+<p style="font-size:10.5pt;color:{MUTE};margin-top:2px">The student's journey from Grade 9 to graduation. Grades are typical, not rigid; late starters move through the early Steps faster.</p>
+<table style="width:100%;border-collapse:collapse;font-size:10pt;line-height:1.35;margin-top:6px"><tr><th style="text-align:left;padding:5px 10px;background:{P};color:#fff">Level</th><th style="text-align:left;padding:5px 10px;background:{P};color:#fff">Steps</th><th style="padding:5px 10px;background:{P};color:#fff">Grade</th></tr>{rows}</table></div>
+<div><p style="font-weight:700;color:{P};font-size:13pt">Everyone has a role</p><ul style="margin:4px 0 0;padding-left:18px;font-size:10pt;line-height:1.4">{rl}</ul></div>
+<div style="display:flex;gap:12px">
+<div style="flex:1;border-top:4px solid #2E7D4F;background:#F5F8F5;border-radius:6px;padding:12px 14px"><p style="font-weight:700;color:#1F5A38">In the Catoctin pilot now</p><ul style="margin:6px 0 0;padding-left:16px;font-size:10.5pt;line-height:1.4">{li(now)}</ul></div>
+<div style="flex:1;border-top:4px solid {B};background:#F2F8FB;border-radius:6px;padding:12px 14px"><p style="font-weight:700;color:{B}">The full framework, phased in over time</p><ul style="margin:6px 0 0;padding-left:16px;font-size:10.5pt;line-height:1.4">{li(later)}</ul></div></div>
+<p style="font-size:10.5pt;color:{MUTE}">The full White Paper, <i>College Recruiting Readiness: A Framework for Integrating College Recruiting Readiness into College &amp; Career Readiness</i>, is on the flash drive in folder 02 The Program. It is written for principals, athletic directors and district leaders.</p>
+</div>{foot(right=VER + ' · Page 2 of 2')}</div>"""
+    return p1 + p2
+
 def render(name, body):
     path = os.path.join(OUT, name + '.html')
     open(path, 'w').write(HEAD + body + END)
@@ -285,7 +339,7 @@ if __name__ == '__main__':
     pieces = {
         'binder_cover': cover(), 'binder_spines': spines(), 'contents': contents(),
         'welcome_letter': letter(), 'toolkit_quickstart': quickstart(),
-        'conversation_cards': deck_pages(), 'links_qr': reference(),
+        'conversation_cards': deck_pages(), 'links_qr': reference(), 'why_crr': why_crr(),
     }
     for i, t in enumerate(TABS, 1):
         pieces[f'tab{i}'] = divider(i, *t)
