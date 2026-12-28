@@ -12,6 +12,8 @@ N, ND, G, GD, CREAM, CHALK = '#10243E', '#0A1828', '#C8A44D', '#7A5E00', '#F4EED
 INK, MUTE, RULE = '#1B2230', '#4A5366', '#DDD6C4'
 VER = 'January 2027'
 SITE = 'collegerecruitingstandard.com'
+PHONE = '301.219.9011'
+EMAIL = 'c.stack@collegerecruitingstandard.com'
 DEMO = 'https://cjstackcrs26.github.io/pilot-hubs/'
 TOOLKIT = 'https://cjstackcrs26.github.io/crr-hub/tools/counselors/'
 
@@ -69,7 +71,7 @@ def cover():
 <p style="font-size:15px;line-height:1.55;color:#DCE3EC;max-width:5.6in">A school-based program that brings college recruiting education into your college and career readiness work, for students, families, counselors and coaches.</p>
 </div>
 <div style="position:absolute;left:.9in;right:.9in;bottom:.85in;display:flex;justify-content:space-between;align-items:flex-end;color:#fff">
-<div><p style="font-weight:700;font-size:14px">Christopher J. Stack</p><p style="color:#DCE3EC;font-size:12.5px;margin-top:3px">Founder, College Recruiting Standard</p><p style="color:#DCE3EC;font-size:12.5px;margin-top:2px">{SITE}</p></div>
+<div><p style="font-weight:700;font-size:14px">Christopher J. Stack</p><p style="color:#DCE3EC;font-size:12.5px;margin-top:3px">Founder, College Recruiting Standard</p><p style="color:#DCE3EC;font-size:12.5px;margin-top:2px">{PHONE} · {EMAIL}</p><p style="color:#DCE3EC;font-size:12.5px;margin-top:2px">{SITE}</p></div>
 <div style="text-align:right"><p style="font-size:12.5px;color:#DCE3EC">Inside</p><p style="font-size:12.5px;margin-top:3px">Program overview · Impact Day<br>For your principal · For your counselors<br>Getting started</p></div>
 </div>""", f'background:{N};color:#fff')
 
@@ -132,7 +134,7 @@ def impact_day():
 <ul style="font-size:10pt;margin-top:4px"><li>Your school hub, Intent to Play form and family pages</li><li>The Counselor's Toolkit and the conversation cards</li><li>A binder and flash drive with every one-pager and guide</li></ul></div>
 <div class="card" style="flex:1"><p style="font-weight:700;color:{N}">Investment</p>
 <p style="font-size:10pt;margin-top:4px">Impact Day is a paid program, quoted for each school based on its size and schedule. The hub and every resource above stay free to your school.</p>
-<p style="font-size:10pt;margin-top:6px"><b>Pricing on request</b> · {SITE}</p></div>
+<p style="font-size:10pt;margin-top:6px"><b>Pricing on request</b> · {PHONE} · {EMAIL}</p></div>
 </div>
 <p style="font-size:10pt;color:{MUTE}">Best timing: early in a semester, before course selection or a sports season begins. Workshops fit inside a school day; the family night works well alongside an existing parent event.</p>
 </div>{foot('Impact Day')}""")
@@ -208,7 +210,7 @@ def getting_started():
 <p class="kick" style="color:{G}">CONTACT</p>
 <p class="serif" style="font-size:19px">Christopher J. Stack</p>
 <p style="color:#DCE3EC">Founder, College Recruiting Standard</p>
-<p style="font-weight:600">{SITE}</p></div>
+<p style="margin-top:4px">{PHONE}</p><p>{EMAIL}</p><p style="font-weight:600">{SITE}</p></div>
 </div>
 <div class="cream" style="font-size:10pt"><b style="color:{N}">About College Recruiting Standard.</b> CRS was founded by Christopher J. Stack, a former Division I and Division III college coach and author of <i>Own Your College Recruiting Process</i> (2023) and <i>College Recruiting Playbook</i> (2015), to make college recruiting education accessible, systematic and equitable for every student-athlete.</div>
 </div>{foot('Getting started')}""")
