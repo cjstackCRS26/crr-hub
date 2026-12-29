@@ -41,7 +41,7 @@ TABS = [
     ('Conversation Cards', 'The School Edition deck: 78 cards to cut out or use on screen.',
      ['How to use the cards', '78 cards: Spark, Mirror and Playbook, Steps 1–13']),
     ('Student Materials', 'Hand these to student-athletes.',
-     ['Student-athlete one-pager', 'Winter Break Starter Plan']),
+     ['Getting started with your hub', 'Student-athlete one-pager']),
     ('Family Materials', 'Send these home or use them at family nights.',
      ['Family one-pager', 'Parent letter']),
     ('Reference', 'Links, QR codes and feedback.',
@@ -302,7 +302,7 @@ def why_crr():
              ('Coaches', 'give honest evaluation and sport-specific guidance.'), ('Counselors', 'keep academics and eligibility on track and ask the questions that keep students moving.'),
              ('Athletic directors and leaders', 'protect the time, name the owners and celebrate every level of commitment.')]
     rl = ''.join(f'<li style="margin:3px 0"><b>{a}</b> {b}</li>' for a, b in roles)
-    now = ['The Catoctin hub: 13 lessons, Intent to Play, college list and school research', "Counselor's Toolkit and the School Edition conversation cards", 'Role one-pagers for counselors, coaches, ADs, students and families', 'Winter Break Starter Plan, parent letter and feedback form']
+    now = ['The Catoctin hub: 13 lessons, Intent to Play, college list and school research', "Counselor's Toolkit and the School Edition conversation cards", 'Role one-pagers for counselors, coaches, ADs, students and families', 'Getting-started guide for students, a parent letter and a feedback form']
     later = ['Scorecards and a school dashboard', 'The annual Recruit Ready Audit', 'Coach Academy and Parent Academy sessions', 'Recruiting Night and Recruiting Week', 'Recruit Ready School recognition (Bronze to Platinum)']
     li = lambda xs: ''.join(f'<li style="margin:3px 0">{html.escape(x)}</li>' for x in xs)
     p2 = f"""<div class="pg">{topbar('The framework in brief')}
@@ -317,6 +317,42 @@ def why_crr():
 <p style="font-size:10.5pt;color:{MUTE}">The full White Paper, <i>College Recruiting Readiness: A Framework for Integrating College Recruiting Readiness into College &amp; Career Readiness</i>, is on the flash drive in folder 02 The Program. It is written for principals, athletic directors and district leaders.</p>
 </div>{foot(right=VER + ' · Page 2 of 2')}</div>"""
     return p1 + p2
+
+
+def hub_start():
+    def step(n, title, body):
+        return f'<div style="display:flex;gap:12px"><p style="flex:0 0 30px;height:30px;border-radius:15px;background:{P};color:#fff;font-weight:700;font-size:14px;text-align:center;line-height:30px">{n}</p><div style="flex:1"><p style="font-weight:700;color:{P};font-size:12pt">{title}</p><div style="font-size:10.3pt;line-height:1.42;margin-top:2px">{body}</div></div></div>'
+    tabs = [('Home', 'Where you are, your current Step, this week\'s Weekly Reps and the year at a glance. Tap the big card to open your lesson.'),
+            ('Roadmap', 'All 7 Levels and 13 Steps. Tick milestones as you finish them, one Step at a time.'),
+            ('Recruiting', 'Your College List, Checklist, Communication Log, Visits and Calendar. Tap a school to research it.'),
+            ('Habits', 'The Three Habits and a two-minute weekly check-in to do with a parent.'),
+            ('My setup', 'Your name, sport and graduation year, your welcome letter, backups and help.')]
+    tr = ''.join(f'<tr><td style="padding:4px 10px;border-bottom:1px solid {RULE};font-weight:700;color:{P};white-space:nowrap;vertical-align:top">{a}</td><td style="padding:4px 10px;border-bottom:1px solid {RULE}">{html.escape(b)}</td></tr>' for a, b in tabs)
+    ios = '<b>iPhone or iPad:</b> open the link in <b>Safari</b>, tap <b>Share</b> (the square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>.'
+    andr = '<b>Android:</b> open the link in <b>Chrome</b>, tap the <b>three-dot menu</b>, then <b>Add to Home screen</b> (or <b>Install app</b>).'
+    why = f'<span style="color:{MUTE}">Why it matters: your work saves on your device. On an iPhone, Safari can clear a site&#39;s saved work after 7 days without a visit. Opening the hub from your home screen icon keeps it safe.</span>'
+    s1 = step(1, 'Save it to your home screen', ios + '<br>' + andr + '<br>' + why)
+    return f"""<div class="pg">{topbar('Getting started with your hub')}
+<div style="padding:.2in .75in 0;display:flex;flex-direction:column;gap:9px">
+<div style="display:flex;gap:16px;align-items:center;background:{PALE};border-radius:8px;padding:12px 16px">
+<div style="background:#fff;padding:6px;border-radius:6px">{qr(URLS['hub'],96)}</div>
+<div><p style="font-weight:700;color:{P};font-size:12.5pt">Your hub is yours. You lead; your family, counselor and coach support you.</p>
+<p style="font-size:10.3pt;margin-top:4px">Scan the code, or type <b>{HUB}</b>. It opens at home and is set up to open on school computers too. No account, no password.</p></div></div>
+{s1}
+{step(2, 'Set it up in My setup', 'Read your welcome letter, then add your first name, sport, position and graduation year. Your tools fill these in for you, so you only type them once.')}
+{step(3, 'Start Step 1', 'On <b>Home</b>, tap the big card to open Lesson 1: Own the Process. Read it, or watch or listen if there is a video or podcast. Your checklist for the Step is at the top of every lesson.')}
+<div><p style="font-weight:700;color:{P};font-size:12pt;margin-bottom:4px">How the hub works</p>
+<table style="width:100%;border-collapse:collapse;font-size:10pt;line-height:1.35">{tr}</table>
+<p style="font-size:10pt;margin-top:6px">Each lesson has the article, a <b>Workbook</b> and <b>Digital tools</b>. Do one Step at a time. Aim for about 30 minutes a week in Grade 9, 45–60 in Grade 10 and 60–90 in Grades 11–12.</p></div>
+<div style="display:flex;gap:12px">
+<div style="flex:1;border:1px solid {RULE};border-top:4px solid {P};border-radius:6px;padding:10px 12px"><p style="font-weight:700;color:{P};font-size:10.5pt">Keep your work safe</p>
+<p style="font-size:9.8pt;margin-top:3px;line-height:1.4">Use the same phone and browser each time. Every few weeks, make a backup in My setup; you can restore it on a new device.</p></div>
+<div style="flex:1;border:1px solid {RULE};border-top:4px solid {B};border-radius:6px;padding:10px 12px"><p style="font-weight:700;color:{P};font-size:10.5pt">Tapped a link out?</p>
+<p style="font-size:9.8pt;margin-top:3px;line-height:1.4">Come back to the hub from your home screen icon. It reopens where you left off, for about 30 minutes.</p></div>
+<div style="flex:1;border:1px solid {RULE};border-top:4px solid #2E7D4F;border-radius:6px;padding:10px 12px"><p style="font-weight:700;color:{P};font-size:10.5pt">Your privacy</p>
+<p style="font-size:9.8pt;margin-top:3px;line-height:1.4">Nothing you type is sent to the school or anyone else. You choose what to share, and when.</p></div>
+</div>
+</div>{foot()}</div>"""
 
 def render(name, body):
     path = os.path.join(OUT, name + '.html')
@@ -339,7 +375,7 @@ if __name__ == '__main__':
     pieces = {
         'binder_cover': cover(), 'binder_spines': spines(), 'contents': contents(),
         'welcome_letter': letter(), 'toolkit_quickstart': quickstart(),
-        'conversation_cards': deck_pages(), 'links_qr': reference(), 'why_crr': why_crr(),
+        'conversation_cards': deck_pages(), 'links_qr': reference(), 'why_crr': why_crr(), 'hub_start': hub_start(),
     }
     for i, t in enumerate(TABS, 1):
         pieces[f'tab{i}'] = divider(i, *t)
