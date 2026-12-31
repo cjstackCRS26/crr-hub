@@ -32,7 +32,8 @@ CARD = r'''<!--SKILLBUILDER-->
 .sb .do .btn{margin-top:8px}
 .sb .done{margin-top:12px;font-weight:600}
 </style>
-<div class="sb" id="skill-intro-email">
+<div class="sbwrap" style="margin-top:34px"><p class="eyebrow">PRACTICE THE SKILL</p><h2>Skill Builders</h2><p class="lead">Short, hands-on lessons that turn this Step into one real action.</p></div>
+<div class="sb" id="skill-intro-email" style="scroll-margin-top:60px">
 <div class="sbtop"><div><p class="sbk">SKILL BUILDER · STEP 9</p><h3>Write your intro email to a college coach</h3>
 <p class="sbsub">One skill, one action: a first email a coach will actually read.</p></div><span class="sbtime">About 5 min to learn · 20 to write</span></div>
 <details id="sbdet"><summary>Start the skill builder</summary>
@@ -82,16 +83,22 @@ CARD = r'''<!--SKILLBUILDER-->
 var d=ld(),me=(d['s09-intro-email']=d['s09-intro-email']||{checks:{}}),bx=document.querySelectorAll('#sbchk input'),out=document.getElementById('sbdone');
 function paint(){var n=0;bx.forEach(function(b){if(b.checked)n++});out.textContent=n===bx.length?'Draft checked. Send it, then log it in your Communication Log.':(n?n+' of '+bx.length+' checked':'');}
 bx.forEach(function(b){b.checked=!!me.checks[b.dataset.sb];b.addEventListener('change',function(){var d=ld();d['s09-intro-email']=d['s09-intro-email']||{checks:{}};d['s09-intro-email'].checks[b.dataset.sb]=b.checked;if(b.checked)d['s09-intro-email'].opened=d['s09-intro-email'].opened||new Date().toISOString().slice(0,10);sv(d);paint();});});
-var det=document.getElementById('sbdet');det.addEventListener('toggle',function(){if(det.open){var d=ld();d['s09-intro-email']=d['s09-intro-email']||{checks:{}};d['s09-intro-email'].seen=d['s09-intro-email'].seen||new Date().toISOString().slice(0,10);sv(d);}});paint();})();</script>
+var det=document.getElementById('sbdet');function hs(){if(location.hash==='#skill-intro-email')det.open=true}hs();window.addEventListener('hashchange',hs);det.addEventListener('toggle',function(){if(det.open){var d=ld();d['s09-intro-email']=d['s09-intro-email']||{checks:{}};d['s09-intro-email'].seen=d['s09-intro-email'].seen||new Date().toISOString().slice(0,10);sv(d);}});paint();})();</script>
 <!--/SKILLBUILDER-->
 '''
+POINTER = """<!--SBPOINTER--><div class="card" style="margin:0 0 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:4px solid var(--gold)"><div><p class="eyebrow" style="margin:0 0 2px;color:var(--gold-ink)">SKILL BUILDER</p><b>Write your intro email to a college coach</b></div><a class="btn" href="#skill-intro-email">Start it in Learn →</a></div><!--/SBPOINTER-->
+"""
 f = sys.argv[1]
 s = open(f).read()
-if '<!--SKILLBUILDER-->' in s:
-    a = s.index('<!--SKILLBUILDER-->'); b = s.index('<!--/SKILLBUILDER-->') + len('<!--/SKILLBUILDER-->\n')
-    s = s[:a] + s[b:]
+for a_, b_ in [('<!--SKILLBUILDER-->', '<!--/SKILLBUILDER-->\n'), ('<!--SBPOINTER-->', '<!--/SBPOINTER-->\n')]:
+    if a_ in s:
+        a = s.index(a_); b = s.index(b_) + len(b_)
+        s = s[:a] + s[b:]
+learn_end = '<p class="no-print" style="margin:22px 0 0"><a class="btn" href="#toolkit">Next: the workbook →</a></p>\n</section>'
+assert s.count(learn_end) == 1
+s = s.replace(learn_end, CARD + learn_end)
 anchor = '<p class="eyebrow">START HERE</p>'
 assert s.count(anchor) == 1
-s = s.replace(anchor, CARD + anchor)
+s = s.replace(anchor, POINTER + anchor)
 open(f, 'w').write(s)
-print('inserted into', f)
+print('placed in Learn, pointer in Overview:', f)
